@@ -196,6 +196,20 @@ function addSpikes(density, plan, random) {
   }
 }
 
+function raiseMonolith(density) {
+  for (let z = 40; z <= 56; z++) {
+    for (let y = 6; y <= 20; y++) {
+      for (let x = 40; x <= 56; x++) {
+        const px = x * CELL - 24;
+        const pz = z * CELL - 24;
+        const radius = 0.95 - (y * CELL - 4.5) * 0.24;
+        const i = cellIndex(x, y, z);
+        density[i] = smoothMax(density[i], radius - Math.sqrt(px * px + pz * pz), 0.4);
+      }
+    }
+  }
+}
+
 function placeDeposits(density, plan, random) {
   const deposits = [];
   const farEnough = (p, gap) => deposits.every((d) => {
@@ -269,6 +283,7 @@ export function createWorld(seed) {
   const density = new Float32Array(NX * NY * NZ);
   fill(density, plan, seed | 0);
   addSpikes(density, plan, random);
+  raiseMonolith(density);
   for (let z = 0; z < NZ; z++) {
     for (let y = 0; y < NY; y++) {
       for (let x = 0; x < NX; x++) {
