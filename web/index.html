@@ -24,6 +24,13 @@
   <h1>Głębia</h1>
   <p class="lead">Masz trzy minuty lampy. Drąż skałę, rozbijaj kryształy i wynieś jak najwięcej okruchów.</p>
   <button id="start" type="button" disabled>Otwieram jaskinię…</button>
+  <div id="wallet" hidden>
+    <span id="wallet-text" aria-live="polite"></span>
+    <button id="wallet-switch" type="button" class="link" hidden>Zmień sieć</button>
+    <button id="wallet-leave" type="button" class="link" hidden>Odłącz</button>
+    <button id="guest" type="button" class="link" hidden>Graj bez MetaMaska</button>
+    <a id="wallet-install" href="https://metamask.io/download/" target="_blank" rel="noopener" hidden>Zainstaluj MetaMask</a>
+  </div>
   <dl class="keys">
     <div><dt>W A S D</dt><dd>ruch</dd></div>
     <div><dt>Mysz</dt><dd>rozglądanie</dd></div>
@@ -54,6 +61,7 @@
   <div id="signals"></div>
   <p id="result-note"></p>
   <button id="claim" type="button" hidden>Odbierz tokeny</button>
+  <button id="watch" type="button" class="quiet" hidden>Pokaż OKR w MetaMasku</button>
   <button id="save" type="button" class="quiet" hidden>Kopiuj zapis do badań</button>
   <button id="again" type="button" class="quiet">Nowa jaskinia</button>
 </section>

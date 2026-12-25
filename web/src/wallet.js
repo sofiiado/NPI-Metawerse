@@ -1,26 +1,127 @@
-const KEY = 'glebia-portfel';
+const SECRET = 'glebia-portfel';
+const CHOICE = 'glebia-metamask';
+const CHAINS = {
+  11155111: { chainName: 'Sepolia', rpcUrls: ['https://ethereum-sepolia-rpc.publicnode.com'], nativeCurrency: { name: 'Sepolia ETH', symbol: 'ETH', decimals: 18 }, blockExplorerUrls: ['https://sepolia.etherscan.io'] },
+  31337: { chainName: 'Głębia lokalna', rpcUrls: ['http://127.0.0.1:8545'], nativeCurrency: { name: 'Testowy ETH', symbol: 'ETH', decimals: 18 } }
+};
 
-export async function connectWallet() {
-  if (window.ethereum) {
-    const [address] = await window.ethereum.request({ method: 'eth_requestAccounts' });
-    return { address, injected: true };
+const memory = {
+  get: (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set: (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      return;
+    }
   }
-  const { Wallet } = await import('ethers');
-  let secret = localStorage.getItem(KEY);
-  if (!secret) {
-    secret = Wallet.createRandom().privateKey;
-    localStorage.setItem(KEY, secret);
-  }
-  return { address: new Wallet(secret).address, injected: false };
+};
+
+function findProvider(wait = 400) {
+  return new Promise((resolve) => {
+    let fallback = null;
+    const finish = (provider) => {
+      window.removeEventListener('eip6963:announceProvider', listen);
+      clearTimeout(timer);
+      resolve(provider);
+    };
+    const listen = ({ detail }) => {
+      if (detail.info.rdns.startsWith('io.metamask')) finish(detail.provider);
+      else fallback ??= detail.provider;
+    };
+    const timer = setTimeout(() => finish(window.ethereum ?? fallback), wait);
+    window.addEventListener('eip6963:announceProvider', listen);
+    window.dispatchEvent(new Event('eip6963:requestProvider'));
+  });
 }
 
-export async function claimWithWallet(info, voucher, signature) {
-  const { BrowserProvider, Contract } = await import('ethers');
-  const chain = `0x${Number(info.chainId).toString(16)}`;
-  await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: chain }] });
-  const signer = await new BrowserProvider(window.ethereum).getSigner();
-  const mine = new Contract(info.mine, info.abi, signer);
-  const tx = await mine.claim(voucher, signature);
-  await tx.wait();
-  return tx.hash;
+export function explain(error) {
+  const code = error?.code ?? error?.info?.error?.code;
+  if (code === 4001 || code === 'ACTION_REJECTED') return 'Prośba została odrzucona w portfelu.';
+  if (code === -32002) return 'Prośba już czeka. Otwórz okno MetaMask.';
+  if (code === 'INSUFFICIENT_FUNDS') return 'W portfelu brakuje testowego ETH na opłatę.';
+  return error?.shortMessage ?? error?.message ?? 'Nieznany błąd portfela.';
+}
+
+export async function createWallet(info, onChange) {
+  const provider = await findProvider();
+  const state = { available: Boolean(provider), address: null, chainId: null };
+  const expected = Number(info.chainId);
+  const update = (changes) => {
+    Object.assign(state, changes);
+    onChange(state);
+  };
+  const { getAddress } = await import('ethers');
+  const first = (accounts) => (accounts[0] ? getAddress(accounts[0]) : null);
+  const readChain = async () => Number(await provider.request({ method: 'eth_chainId' }));
+
+  async function switchChain() {
+    const chainId = `0x${expected.toString(16)}`;
+    try {
+      await provider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId }] });
+    } catch (error) {
+      const missing = error.code === 4902 || error.data?.originalError?.code === 4902;
+      if (!missing || !CHAINS[expected]) throw error;
+      await provider.request({ method: 'wallet_addEthereumChain', params: [{ chainId, ...CHAINS[expected] }] });
+      if (await readChain() !== expected) await provider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId }] });
+    }
+    update({ chainId: await readChain() });
+    if (state.chainId !== expected) throw new Error(`Wybierz w portfelu sieć ${CHAINS[expected]?.chainName ?? expected}.`);
+  }
+
+  const wallet = {
+    state,
+    get onChain() {
+      return state.chainId === expected;
+    },
+    async connect() {
+      const address = first(await provider.request({ method: 'eth_requestAccounts' }));
+      memory.set(CHOICE, 'on');
+      update({ address, chainId: await readChain() });
+      if (!wallet.onChain) await switchChain();
+    },
+    async disconnect() {
+      memory.set(CHOICE, 'off');
+      update({ address: null });
+      await provider.request({ method: 'wallet_revokePermissions', params: [{ eth_accounts: {} }] }).catch(() => {});
+    },
+    switchChain,
+    async guest() {
+      const { Wallet } = await import('ethers');
+      const secret = memory.get(SECRET) ?? Wallet.createRandom().privateKey;
+      memory.set(SECRET, secret);
+      return new Wallet(secret).address;
+    },
+    async claim(voucher, signature) {
+      const { BrowserProvider, Contract } = await import('ethers');
+      if (!state.address) await wallet.connect();
+      if (await readChain() !== expected) await switchChain();
+      const signer = await new BrowserProvider(provider).getSigner(state.address);
+      const tx = await new Contract(info.mine, info.abi, signer).claim(voucher, signature);
+      await tx.wait();
+      return tx.hash;
+    },
+    async watchToken() {
+      if (await readChain() !== expected) await switchChain();
+      return provider.request({ method: 'wallet_watchAsset', params: { type: 'ERC20', options: { address: info.token, symbol: 'OKR', decimals: 18 } } });
+    }
+  };
+
+  if (provider) {
+    provider.on?.('accountsChanged', (accounts) => update({ address: memory.get(CHOICE) === 'off' ? null : first(accounts) }));
+    provider.on?.('chainChanged', (chainId) => update({ chainId: Number(chainId) }));
+    try {
+      if (memory.get(CHOICE) !== 'off') state.address = first(await provider.request({ method: 'eth_accounts' }));
+      state.chainId = await readChain();
+    } catch {
+      state.address = null;
+    }
+  }
+  onChange(state);
+  return wallet;
 }

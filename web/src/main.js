@@ -4,7 +4,7 @@ import { createRecorder } from '../../sim/recording.js';
 import { Stage } from './stage.js';
 import { createAudio } from './audio.js';
 import { connect, encodeRun } from './backend.js';
-import { connectWallet, claimWithWallet } from './wallet.js';
+import { createWallet, explain } from './wallet.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
@@ -49,6 +49,36 @@ let dragging = false;
 let frames = [];
 
 const show = (id, visible) => { $(id).hidden = !visible; };
+const short = (address) => `${address.slice(0, 6)}…${address.slice(-4)}`;
+
+function showWallet(state) {
+  const connected = Boolean(state.address);
+  const right = state.chainId === Number(backend.info.chainId);
+  $('wallet').className = connected ? (right ? 'on' : 'on wrong') : '';
+  $('wallet-text').textContent = connected
+    ? `MetaMask ${short(state.address)}, ${right ? `sieć ${backend.info.network}` : 'inna sieć'}`
+    : state.available ? 'MetaMask nie jest połączony.' : 'Bez MetaMaska gra utworzy portfel testowy.';
+  show('wallet', true);
+  show('wallet-switch', connected && !right);
+  show('wallet-leave', connected);
+  show('guest', state.available && !connected);
+  show('wallet-install', !state.available);
+  if (!$('start').disabled) $('start').textContent = startLabel();
+}
+
+const needsWallet = () => Boolean(wallet?.state.available && !wallet.state.address);
+const startLabel = () => (needsWallet() ? 'Połącz MetaMask' : 'Zejdź do jaskini');
+
+async function useWallet(action) {
+  $('start').disabled = true;
+  try {
+    await action();
+  } catch (error) {
+    $('wallet-text').textContent = explain(error);
+  }
+  $('start').disabled = false;
+  $('start').textContent = startLabel();
+}
 
 function turnBy(px, py) {
   const k = UNITS_PER_PIXEL * Number($('sensitivity').value);
@@ -171,8 +201,7 @@ async function start() {
   capture();
   try {
     if (backend.online) {
-      wallet = wallet ?? await connectWallet();
-      session = await backend.begin(wallet.address);
+      session = await backend.begin(wallet.state.address ?? await wallet.guest());
     } else {
       session = await backend.begin();
     }
@@ -188,7 +217,7 @@ async function start() {
     $('mode').textContent = `Nie udało się rozpocząć: ${error.message}`;
   }
   $('start').disabled = false;
-  $('start').textContent = 'Zejdź do jaskini';
+  $('start').textContent = startLabel();
 }
 
 function pause() {
@@ -238,6 +267,7 @@ async function complete() {
   $('result-score').textContent = sim.state.score;
   $('result-note').textContent = '';
   show('claim', false);
+  show('watch', false);
   show('save', false);
   const ticks = sim.state.tick;
   const claim = { score: sim.state.score, digest: sim.digest(), checkpoints };
@@ -283,21 +313,32 @@ async function complete() {
   show('save', true);
 }
 
-$('start').addEventListener('click', start);
+$('start').addEventListener('click', () => (needsWallet() ? useWallet(wallet.connect) : start()));
+$('guest').addEventListener('click', start);
 $('again').addEventListener('click', start);
+$('wallet-switch').addEventListener('click', () => useWallet(wallet.switchChain));
+$('wallet-leave').addEventListener('click', () => useWallet(wallet.disconnect));
 $('resume').addEventListener('click', resume);
 $('finish').addEventListener('click', complete);
 $('claim').addEventListener('click', async () => {
   $('claim').disabled = true;
   try {
-    const hash = wallet.injected
-      ? await claimWithWallet(backend.info, session.voucher, session.signature)
-      : (await backend.claim(session.runId)).hash;
+    const hash = backend.info.relay
+      ? (await backend.claim(session.runId)).hash
+      : await wallet.claim(session.voucher, session.signature);
+    show('watch', wallet.state.address === session.voucher.player);
     show('claim', false);
     step(`Tokeny wypłacone, transakcja ${hash.slice(0, 10)}…`, 'done');
   } catch (error) {
     $('claim').disabled = false;
-    $('result-note').textContent = `Wypłata nie powiodła się: ${error.shortMessage ?? error.message}`;
+    $('result-note').textContent = `Wypłata nie powiodła się: ${explain(error)}`;
+  }
+});
+$('watch').addEventListener('click', async () => {
+  try {
+    if (await wallet.watchToken()) show('watch', false);
+  } catch (error) {
+    $('result-note').textContent = explain(error);
   }
 });
 $('save').addEventListener('click', async () => {
@@ -355,13 +396,14 @@ $('sensitivity').addEventListener('change', (e) => store('glebia-czulosc', e.tar
 $('sound').addEventListener('change', (e) => audio.mute(!e.target.checked));
 
 backend = await connect();
+if (backend.online) wallet = await createWallet(backend.info, showWallet);
 $('mode').textContent = backend.online
   ? `Połączono z siecią ${backend.info.network}. Potwierdzony wynik zamienisz na tokeny OKR.`
   : 'Wersja pokazowa: weryfikacja działa w przeglądarce, bez wypłaty tokenów.';
 prepare(20261225);
 phase = 'menu';
 $('start').disabled = false;
-$('start').textContent = 'Zejdź do jaskini';
+$('start').textContent = startLabel();
 requestAnimationFrame(loop);
 
 if (new URLSearchParams(location.search).has('test')) {

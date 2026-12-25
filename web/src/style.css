@@ -26,6 +26,12 @@ button.quiet { color: var(--ink); background: rgb(255 255 255 / .09); box-shadow
 button.quiet:hover { background: rgb(255 255 255 / .17); }
 :focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
 
+#wallet { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 16px; color: var(--soft); }
+#wallet.on #wallet-text::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--glow); }
+#wallet.wrong #wallet-text::before { background: #ff8463; }
+button.link, #wallet a { min-height: 36px; padding: 0; font-size: 16px; line-height: 36px; font-weight: 500; color: var(--glow); background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+button.link:hover { background: none; box-shadow: none; color: var(--ink); }
+
 .keys { display: grid; gap: 5px; }
 .keys div { display: grid; grid-template-columns: 145px 1fr; align-items: baseline; }
 .keys dt { font-size: 21px; font-weight: 500; line-height: 1.2; }
