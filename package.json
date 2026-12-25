@@ -1,0 +1,39 @@
+{
+  "name": "npi-metawerse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Głębia: kopalnia 3D w przeglądarce z nagrodą wypłacaną po odtworzeniu przebiegu",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite web",
+    "build": "vite build web",
+    "build:demo": "vite build web --mode demo",
+    "compile": "node scripts/compile.js",
+    "chain": "hardhat node",
+    "deploy": "node scripts/deploy.js",
+    "server": "node verifier/server.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test test/*.test.js",
+    "exp:replay": "node experiments/replay.js",
+    "exp:bots": "node experiments/bots.js",
+    "exp:attacks": "node experiments/attacks.js",
+    "exp:gas": "node experiments/gas.js",
+    "exp:browser": "node experiments/browser.js",
+    "exp:humans": "node experiments/humans.js"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "ethers": "^6.18.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "hardhat": "^2.30.0",
+    "playwright": "^1.66.1",
+    "solc": "^0.8.39",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

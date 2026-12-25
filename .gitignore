@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-demo/
+artifacts/
+cache/
+.env
+deployment.json
+data/server/
