@@ -46,6 +46,7 @@ let accumulator = 0;
 let last = 0;
 let lastRun = null;
 let dragging = false;
+let frames = [];
 
 const show = (id, visible) => { $(id).hidden = !visible; };
 
@@ -123,10 +124,12 @@ function idle(now) {
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.1, (now - last) / 1000 || 0);
+  const lastFrame = last;
   last = now;
   if (!sim) return;
   const playing = phase === 'playing';
   if (playing) {
+    frames.push(now - lastFrame);
     accumulator += dt;
     while (accumulator >= 1 / TICK_RATE && phase === 'playing') {
       accumulator -= 1 / TICK_RATE;
@@ -146,6 +149,7 @@ function prepare(seed) {
   sim = createSimulation(seed);
   recorder = createRecorder();
   checkpoints = [];
+  frames = [];
   pending = [0, 0];
   accumulator = 0;
   stage.load(sim);
@@ -238,7 +242,12 @@ async function complete() {
   const ticks = sim.state.tick;
   const claim = { score: sim.state.score, digest: sim.digest(), checkpoints };
   const run = encodeRun(recorder.finish(), claim);
-  lastRun = { version: 1, seed: session.seed, ...run };
+  const times = frames.sort((a, b) => a - b);
+  const at = (q) => Math.round((times[Math.floor((times.length - 1) * q)] ?? 0) * 100) / 100;
+  lastRun = {
+    version: 1, seed: session.seed, ...run,
+    display: { frames: times.length, medianMs: at(0.5), p95Ms: at(0.95), width: innerWidth, height: innerHeight, quality: $('quality').value, browser: navigator.userAgent }
+  };
   const first = step(`Odtwarzam ${ticks.toLocaleString('pl')} kroków gry`);
   try {
     const result = await backend.submit(session, run);
