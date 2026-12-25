@@ -18,6 +18,7 @@ export const RULES = [
 ];
 
 export function classify(features, rules = RULES) {
+  if (features.episodes < MIN_EPISODES) return { verdict: 'insufficient', suspicion: null, signals: [] };
   const signals = rules.map((rule) => ({
     id: rule.id,
     label: rule.label,
@@ -27,8 +28,7 @@ export function classify(features, rules = RULES) {
   const human = signals.reduce((p, s, i) => p * (1 - rules[i].weight * s.suspicion), 1);
   const suspicion = 1 - human;
   let verdict = 'human';
-  if (features.episodes < MIN_EPISODES) verdict = 'insufficient';
-  else if (suspicion >= REJECT_AT) verdict = 'bot';
+  if (suspicion >= REJECT_AT) verdict = 'bot';
   else if (suspicion >= REVIEW_AT) verdict = 'review';
   return { verdict, suspicion, signals };
 }
