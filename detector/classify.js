@@ -1,0 +1,33 @@
+const ramp = (value, clean, suspect) => {
+  const t = (value - clean) / (suspect - clean);
+  return t < 0 ? 0 : t > 1 ? 1 : t;
+};
+
+export const MIN_EPISODES = 6;
+export const REJECT_AT = 0.7;
+export const REVIEW_AT = 0.45;
+
+export const RULES = [
+  { id: 'reactionMedianMs', label: 'Czas reakcji na zmianę celu', weight: 0.9, clean: 150, suspect: 90 },
+  { id: 'reactionSpreadMs', label: 'Zmienność czasu reakcji', weight: 0.6, clean: 35, suspect: 12 },
+  { id: 'centering', label: 'Odchylenie od środka celu', weight: 0.75, clean: 0.2, suspect: 0.06 },
+  { id: 'straightness', label: 'Prostota toru celowania', weight: 0.5, clean: 0.93, suspect: 0.985 },
+  { id: 'peakShare', label: 'Skokowość ruchu', weight: 0.7, clean: 0.4, suspect: 0.75 },
+  { id: 'constantSpeed', label: 'Stała prędkość obrotu', weight: 0.7, clean: 0.15, suspect: 0.4 }
+];
+
+export function classify(features) {
+  const signals = RULES.map((rule) => ({
+    id: rule.id,
+    label: rule.label,
+    value: features[rule.id],
+    suspicion: ramp(features[rule.id], rule.clean, rule.suspect)
+  }));
+  const human = signals.reduce((p, s, i) => p * (1 - RULES[i].weight * s.suspicion), 1);
+  const suspicion = 1 - human;
+  let verdict = 'human';
+  if (features.episodes < MIN_EPISODES) verdict = 'insufficient';
+  else if (suspicion >= REJECT_AT) verdict = 'bot';
+  else if (suspicion >= REVIEW_AT) verdict = 'review';
+  return { verdict, suspicion, signals };
+}
