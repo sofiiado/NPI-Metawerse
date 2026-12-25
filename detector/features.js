@@ -24,6 +24,11 @@ export function extractFeatures(telemetry) {
   const straightness = episodes.map((e) => Math.min(1, Math.max(0, e.gap - e.entry * e.size) / Math.max(1, e.path)));
   const steady = episodes.filter((e) => e.steady.length > 4).map((e) => quantile(e.steady, 0.5));
   const peakShare = episodes.map((e) => (e.path > 0 ? Math.max(...e.trace) / e.path : 0));
+  const burst = episodes.filter((e) => e.trace.length > 1).map((e) => {
+    let rise = e.trace[0];
+    for (let i = 1; i < e.trace.length; i++) rise = Math.max(rise, e.trace[i] - e.trace[i - 1]);
+    return rise / Math.max(1, ...e.trace);
+  });
   let moving = 0;
   let equal = 0;
   for (let i = 1; i < speeds.length; i++) {
@@ -34,10 +39,12 @@ export function extractFeatures(telemetry) {
   return {
     episodes: episodes.length,
     reactionMedianMs: toMs(quantile(onsets, 0.5)),
-    reactionSpreadMs: toMs(deviation(onsets)),
+    reactionSpreadMs: toMs((quantile(onsets, 0.75) - quantile(onsets, 0.25)) / 1.349),
+    reactionDeviationMs: toMs(deviation(onsets)),
     straightness: quantile(straightness, 0.5),
     centering: quantile(steady, 0.5),
     peakShare: quantile(peakShare, 0.5),
+    burst: quantile(burst, 0.5),
     constantSpeed: moving > 0 ? equal / moving : 0
   };
 }
