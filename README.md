@@ -19,6 +19,10 @@ npm run demo
 
 Polecenie uruchamia lokalną sieć, wdraża kontrakty i otwiera grę pod adresem http://localhost:8787. Portfel nie jest potrzebny: bez MetaMaska gra tworzy portfel testowy w przeglądarce, a opłatę za wypłatę pokrywa serwer.
 
+### MetaMask
+
+Gdy MetaMask jest zainstalowany, przycisk „Połącz MetaMask” w menu prosi o zgodę i dodaje właściwą sieć albo na nią przełącza. Przy kolejnych wizytach gra łączy się sama. „Odłącz” wyłącza samoczynne łączenie, a „Graj bez MetaMaska” uruchamia grę z portfelem testowym.
+
 ### Sieć Sepolia
 
 1. Skopiuj `.env.example` do `.env`.
