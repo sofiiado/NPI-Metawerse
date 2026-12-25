@@ -1,0 +1,130 @@
+{
+  "environment": {
+    "date": "2026-12-25T14:29:21.058Z",
+    "node": "v22.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4
+  },
+  "summary": [
+    {
+      "profile": "skokowy",
+      "version": "V1",
+      "runs": 60,
+      "bot": 60,
+      "review": 0,
+      "stopped": 60,
+      "rate": 1,
+      "low": 0.9398260695220669,
+      "high": 0.9999999999999999,
+      "meanScore": 1521.9333333333334
+    },
+    {
+      "profile": "skokowy",
+      "version": "V2",
+      "runs": 60,
+      "bot": 60,
+      "review": 0,
+      "stopped": 60,
+      "rate": 1,
+      "low": 0.9398260695220669,
+      "high": 0.9999999999999999,
+      "meanScore": 1521.9333333333334
+    },
+    {
+      "profile": "liniowy",
+      "version": "V1",
+      "runs": 60,
+      "bot": 59,
+      "review": 0,
+      "stopped": 60,
+      "rate": 1,
+      "low": 0.9398260695220669,
+      "high": 0.9999999999999999,
+      "meanScore": 1056.6333333333334
+    },
+    {
+      "profile": "liniowy",
+      "version": "V2",
+      "runs": 60,
+      "bot": 59,
+      "review": 0,
+      "stopped": 60,
+      "rate": 1,
+      "low": 0.9398260695220669,
+      "high": 0.9999999999999999,
+      "meanScore": 1056.6333333333334
+    },
+    {
+      "profile": "plynny",
+      "version": "V1",
+      "runs": 60,
+      "bot": 59,
+      "review": 0,
+      "stopped": 60,
+      "rate": 1,
+      "low": 0.9398260695220669,
+      "high": 0.9999999999999999,
+      "meanScore": 1539.1833333333334
+    },
+    {
+      "profile": "plynny",
+      "version": "V2",
+      "runs": 60,
+      "bot": 59,
+      "review": 0,
+      "stopped": 60,
+      "rate": 1,
+      "low": 0.9398260695220669,
+      "high": 0.9999999999999999,
+      "meanScore": 1539.1833333333334
+    },
+    {
+      "profile": "zaszumiony",
+      "version": "V1",
+      "runs": 60,
+      "bot": 0,
+      "review": 2,
+      "stopped": 2,
+      "rate": 0.03333333333333333,
+      "low": 0.009189126490150246,
+      "high": 0.11363987528925378,
+      "meanScore": 1467.0166666666667
+    },
+    {
+      "profile": "zaszumiony",
+      "version": "V2",
+      "runs": 60,
+      "bot": 59,
+      "review": 1,
+      "stopped": 60,
+      "rate": 1,
+      "low": 0.9398260695220669,
+      "high": 0.9999999999999999,
+      "meanScore": 1467.0166666666667
+    },
+    {
+      "profile": "nasladowca",
+      "version": "V1",
+      "runs": 60,
+      "bot": 0,
+      "review": 0,
+      "stopped": 0,
+      "rate": 0,
+      "low": 0,
+      "high": 0.06017393047793289,
+      "meanScore": 1374.7333333333333
+    },
+    {
+      "profile": "nasladowca",
+      "version": "V2",
+      "runs": 60,
+      "bot": 0,
+      "review": 0,
+      "stopped": 0,
+      "rate": 0,
+      "low": 0,
+      "high": 0.06017393047793289,
+      "meanScore": 1374.7333333333333
+    }
+  ]
+}

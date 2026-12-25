@@ -1,0 +1,361 @@
+attack,trial,blocked,detail
+kontrola: przebieg bez zmian,0,0,accepted
+zawyżony wynik,0,1,mismatch
+zmieniony skrót stanu,0,1,mismatch
+zmieniony jeden obrót,0,1,mismatch
+zmieniony jeden klawisz,0,1,mismatch
+ucięty zapis,0,1,invalid
+zapis z innej jaskini,0,1,mismatch
+zgłoszenie szybsze niż rozgrywka,0,1,mismatch
+ponowne zgłoszenie przebiegu,0,1,409
+bon z obcym podpisem,0,1,BadSignature
+zmieniona kwota w bonie,0,1,BadSignature
+podwójna wypłata,0,1,AlreadyClaimed
+kontrola: przebieg bez zmian,1,0,accepted
+zawyżony wynik,1,1,mismatch
+zmieniony skrót stanu,1,1,mismatch
+zmieniony jeden obrót,1,1,mismatch
+zmieniony jeden klawisz,1,1,mismatch
+ucięty zapis,1,1,invalid
+zapis z innej jaskini,1,1,mismatch
+zgłoszenie szybsze niż rozgrywka,1,1,mismatch
+ponowne zgłoszenie przebiegu,1,1,409
+bon z obcym podpisem,1,1,BadSignature
+zmieniona kwota w bonie,1,1,BadSignature
+podwójna wypłata,1,1,AlreadyClaimed
+kontrola: przebieg bez zmian,2,0,accepted
+zawyżony wynik,2,1,mismatch
+zmieniony skrót stanu,2,1,mismatch
+zmieniony jeden obrót,2,1,mismatch
+zmieniony jeden klawisz,2,1,mismatch
+ucięty zapis,2,1,invalid
+zapis z innej jaskini,2,1,mismatch
+zgłoszenie szybsze niż rozgrywka,2,1,mismatch
+ponowne zgłoszenie przebiegu,2,1,409
+bon z obcym podpisem,2,1,BadSignature
+zmieniona kwota w bonie,2,1,BadSignature
+podwójna wypłata,2,1,AlreadyClaimed
+kontrola: przebieg bez zmian,3,0,accepted
+zawyżony wynik,3,1,mismatch
+zmieniony skrót stanu,3,1,mismatch
+zmieniony jeden obrót,3,1,mismatch
+zmieniony jeden klawisz,3,1,mismatch
+ucięty zapis,3,1,mismatch
+zapis z innej jaskini,3,1,mismatch
+zgłoszenie szybsze niż rozgrywka,3,1,mismatch
+ponowne zgłoszenie przebiegu,3,1,409
+bon z obcym podpisem,3,1,BadSignature
+zmieniona kwota w bonie,3,1,BadSignature
+podwójna wypłata,3,1,AlreadyClaimed
+kontrola: przebieg bez zmian,4,0,accepted
+zawyżony wynik,4,1,mismatch
+zmieniony skrót stanu,4,1,mismatch
+zmieniony jeden obrót,4,1,mismatch
+zmieniony jeden klawisz,4,1,mismatch
+ucięty zapis,4,1,invalid
+zapis z innej jaskini,4,1,mismatch
+zgłoszenie szybsze niż rozgrywka,4,1,mismatch
+ponowne zgłoszenie przebiegu,4,1,409
+bon z obcym podpisem,4,1,BadSignature
+zmieniona kwota w bonie,4,1,BadSignature
+podwójna wypłata,4,1,AlreadyClaimed
+kontrola: przebieg bez zmian,5,0,accepted
+zawyżony wynik,5,1,mismatch
+zmieniony skrót stanu,5,1,mismatch
+zmieniony jeden obrót,5,1,mismatch
+zmieniony jeden klawisz,5,1,mismatch
+ucięty zapis,5,1,invalid
+zapis z innej jaskini,5,1,mismatch
+zgłoszenie szybsze niż rozgrywka,5,1,mismatch
+ponowne zgłoszenie przebiegu,5,1,409
+bon z obcym podpisem,5,1,BadSignature
+zmieniona kwota w bonie,5,1,BadSignature
+podwójna wypłata,5,1,AlreadyClaimed
+kontrola: przebieg bez zmian,6,0,accepted
+zawyżony wynik,6,1,mismatch
+zmieniony skrót stanu,6,1,mismatch
+zmieniony jeden obrót,6,1,mismatch
+zmieniony jeden klawisz,6,1,mismatch
+ucięty zapis,6,1,invalid
+zapis z innej jaskini,6,1,mismatch
+zgłoszenie szybsze niż rozgrywka,6,1,mismatch
+ponowne zgłoszenie przebiegu,6,1,409
+bon z obcym podpisem,6,1,BadSignature
+zmieniona kwota w bonie,6,1,BadSignature
+podwójna wypłata,6,1,AlreadyClaimed
+kontrola: przebieg bez zmian,7,0,accepted
+zawyżony wynik,7,1,mismatch
+zmieniony skrót stanu,7,1,mismatch
+zmieniony jeden obrót,7,1,mismatch
+zmieniony jeden klawisz,7,1,mismatch
+ucięty zapis,7,1,invalid
+zapis z innej jaskini,7,1,mismatch
+zgłoszenie szybsze niż rozgrywka,7,1,mismatch
+ponowne zgłoszenie przebiegu,7,1,409
+bon z obcym podpisem,7,1,BadSignature
+zmieniona kwota w bonie,7,1,BadSignature
+podwójna wypłata,7,1,AlreadyClaimed
+kontrola: przebieg bez zmian,8,0,accepted
+zawyżony wynik,8,1,mismatch
+zmieniony skrót stanu,8,1,mismatch
+zmieniony jeden obrót,8,1,mismatch
+zmieniony jeden klawisz,8,1,mismatch
+ucięty zapis,8,1,invalid
+zapis z innej jaskini,8,1,mismatch
+zgłoszenie szybsze niż rozgrywka,8,1,mismatch
+ponowne zgłoszenie przebiegu,8,1,409
+bon z obcym podpisem,8,1,BadSignature
+zmieniona kwota w bonie,8,1,BadSignature
+podwójna wypłata,8,1,AlreadyClaimed
+kontrola: przebieg bez zmian,9,0,accepted
+zawyżony wynik,9,1,mismatch
+zmieniony skrót stanu,9,1,mismatch
+zmieniony jeden obrót,9,1,mismatch
+zmieniony jeden klawisz,9,1,mismatch
+ucięty zapis,9,1,invalid
+zapis z innej jaskini,9,1,mismatch
+zgłoszenie szybsze niż rozgrywka,9,1,mismatch
+ponowne zgłoszenie przebiegu,9,1,409
+bon z obcym podpisem,9,1,BadSignature
+zmieniona kwota w bonie,9,1,BadSignature
+podwójna wypłata,9,1,AlreadyClaimed
+kontrola: przebieg bez zmian,10,0,accepted
+zawyżony wynik,10,1,mismatch
+zmieniony skrót stanu,10,1,mismatch
+zmieniony jeden obrót,10,1,mismatch
+zmieniony jeden klawisz,10,1,mismatch
+ucięty zapis,10,1,invalid
+zapis z innej jaskini,10,1,mismatch
+zgłoszenie szybsze niż rozgrywka,10,1,mismatch
+ponowne zgłoszenie przebiegu,10,1,409
+bon z obcym podpisem,10,1,BadSignature
+zmieniona kwota w bonie,10,1,BadSignature
+podwójna wypłata,10,1,AlreadyClaimed
+kontrola: przebieg bez zmian,11,0,accepted
+zawyżony wynik,11,1,mismatch
+zmieniony skrót stanu,11,1,mismatch
+zmieniony jeden obrót,11,1,mismatch
+zmieniony jeden klawisz,11,1,mismatch
+ucięty zapis,11,1,mismatch
+zapis z innej jaskini,11,1,mismatch
+zgłoszenie szybsze niż rozgrywka,11,1,mismatch
+ponowne zgłoszenie przebiegu,11,1,409
+bon z obcym podpisem,11,1,BadSignature
+zmieniona kwota w bonie,11,1,BadSignature
+podwójna wypłata,11,1,AlreadyClaimed
+kontrola: przebieg bez zmian,12,0,accepted
+zawyżony wynik,12,1,mismatch
+zmieniony skrót stanu,12,1,mismatch
+zmieniony jeden obrót,12,1,mismatch
+zmieniony jeden klawisz,12,1,mismatch
+ucięty zapis,12,1,invalid
+zapis z innej jaskini,12,1,mismatch
+zgłoszenie szybsze niż rozgrywka,12,1,mismatch
+ponowne zgłoszenie przebiegu,12,1,409
+bon z obcym podpisem,12,1,BadSignature
+zmieniona kwota w bonie,12,1,BadSignature
+podwójna wypłata,12,1,AlreadyClaimed
+kontrola: przebieg bez zmian,13,0,accepted
+zawyżony wynik,13,1,mismatch
+zmieniony skrót stanu,13,1,mismatch
+zmieniony jeden obrót,13,1,mismatch
+zmieniony jeden klawisz,13,1,mismatch
+ucięty zapis,13,1,invalid
+zapis z innej jaskini,13,1,mismatch
+zgłoszenie szybsze niż rozgrywka,13,1,mismatch
+ponowne zgłoszenie przebiegu,13,1,409
+bon z obcym podpisem,13,1,BadSignature
+zmieniona kwota w bonie,13,1,BadSignature
+podwójna wypłata,13,1,AlreadyClaimed
+kontrola: przebieg bez zmian,14,0,accepted
+zawyżony wynik,14,1,mismatch
+zmieniony skrót stanu,14,1,mismatch
+zmieniony jeden obrót,14,1,mismatch
+zmieniony jeden klawisz,14,1,mismatch
+ucięty zapis,14,1,invalid
+zapis z innej jaskini,14,1,mismatch
+zgłoszenie szybsze niż rozgrywka,14,1,mismatch
+ponowne zgłoszenie przebiegu,14,1,409
+bon z obcym podpisem,14,1,BadSignature
+zmieniona kwota w bonie,14,1,BadSignature
+podwójna wypłata,14,1,AlreadyClaimed
+kontrola: przebieg bez zmian,15,0,accepted
+zawyżony wynik,15,1,mismatch
+zmieniony skrót stanu,15,1,mismatch
+zmieniony jeden obrót,15,1,mismatch
+zmieniony jeden klawisz,15,1,mismatch
+ucięty zapis,15,1,mismatch
+zapis z innej jaskini,15,1,mismatch
+zgłoszenie szybsze niż rozgrywka,15,1,mismatch
+ponowne zgłoszenie przebiegu,15,1,409
+bon z obcym podpisem,15,1,BadSignature
+zmieniona kwota w bonie,15,1,BadSignature
+podwójna wypłata,15,1,AlreadyClaimed
+kontrola: przebieg bez zmian,16,0,accepted
+zawyżony wynik,16,1,mismatch
+zmieniony skrót stanu,16,1,mismatch
+zmieniony jeden obrót,16,1,mismatch
+zmieniony jeden klawisz,16,1,mismatch
+ucięty zapis,16,1,invalid
+zapis z innej jaskini,16,1,mismatch
+zgłoszenie szybsze niż rozgrywka,16,1,mismatch
+ponowne zgłoszenie przebiegu,16,1,409
+bon z obcym podpisem,16,1,BadSignature
+zmieniona kwota w bonie,16,1,BadSignature
+podwójna wypłata,16,1,AlreadyClaimed
+kontrola: przebieg bez zmian,17,0,accepted
+zawyżony wynik,17,1,mismatch
+zmieniony skrót stanu,17,1,mismatch
+zmieniony jeden obrót,17,1,mismatch
+zmieniony jeden klawisz,17,1,mismatch
+ucięty zapis,17,1,invalid
+zapis z innej jaskini,17,1,mismatch
+zgłoszenie szybsze niż rozgrywka,17,1,mismatch
+ponowne zgłoszenie przebiegu,17,1,409
+bon z obcym podpisem,17,1,BadSignature
+zmieniona kwota w bonie,17,1,BadSignature
+podwójna wypłata,17,1,AlreadyClaimed
+kontrola: przebieg bez zmian,18,0,accepted
+zawyżony wynik,18,1,mismatch
+zmieniony skrót stanu,18,1,mismatch
+zmieniony jeden obrót,18,1,mismatch
+zmieniony jeden klawisz,18,1,mismatch
+ucięty zapis,18,1,invalid
+zapis z innej jaskini,18,1,mismatch
+zgłoszenie szybsze niż rozgrywka,18,1,mismatch
+ponowne zgłoszenie przebiegu,18,1,409
+bon z obcym podpisem,18,1,BadSignature
+zmieniona kwota w bonie,18,1,BadSignature
+podwójna wypłata,18,1,AlreadyClaimed
+kontrola: przebieg bez zmian,19,0,accepted
+zawyżony wynik,19,1,mismatch
+zmieniony skrót stanu,19,1,mismatch
+zmieniony jeden obrót,19,1,mismatch
+zmieniony jeden klawisz,19,1,mismatch
+ucięty zapis,19,1,invalid
+zapis z innej jaskini,19,1,mismatch
+zgłoszenie szybsze niż rozgrywka,19,1,mismatch
+ponowne zgłoszenie przebiegu,19,1,409
+bon z obcym podpisem,19,1,BadSignature
+zmieniona kwota w bonie,19,1,BadSignature
+podwójna wypłata,19,1,AlreadyClaimed
+kontrola: przebieg bez zmian,20,0,accepted
+zawyżony wynik,20,1,mismatch
+zmieniony skrót stanu,20,1,mismatch
+zmieniony jeden obrót,20,1,mismatch
+zmieniony jeden klawisz,20,1,mismatch
+ucięty zapis,20,1,invalid
+zapis z innej jaskini,20,1,mismatch
+zgłoszenie szybsze niż rozgrywka,20,1,mismatch
+ponowne zgłoszenie przebiegu,20,1,409
+bon z obcym podpisem,20,1,BadSignature
+zmieniona kwota w bonie,20,1,BadSignature
+podwójna wypłata,20,1,AlreadyClaimed
+kontrola: przebieg bez zmian,21,0,accepted
+zawyżony wynik,21,1,mismatch
+zmieniony skrót stanu,21,1,mismatch
+zmieniony jeden obrót,21,1,mismatch
+zmieniony jeden klawisz,21,1,mismatch
+ucięty zapis,21,1,invalid
+zapis z innej jaskini,21,1,mismatch
+zgłoszenie szybsze niż rozgrywka,21,1,mismatch
+ponowne zgłoszenie przebiegu,21,1,409
+bon z obcym podpisem,21,1,BadSignature
+zmieniona kwota w bonie,21,1,BadSignature
+podwójna wypłata,21,1,AlreadyClaimed
+kontrola: przebieg bez zmian,22,0,accepted
+zawyżony wynik,22,1,mismatch
+zmieniony skrót stanu,22,1,mismatch
+zmieniony jeden obrót,22,1,mismatch
+zmieniony jeden klawisz,22,1,mismatch
+ucięty zapis,22,1,invalid
+zapis z innej jaskini,22,1,mismatch
+zgłoszenie szybsze niż rozgrywka,22,1,mismatch
+ponowne zgłoszenie przebiegu,22,1,409
+bon z obcym podpisem,22,1,BadSignature
+zmieniona kwota w bonie,22,1,BadSignature
+podwójna wypłata,22,1,AlreadyClaimed
+kontrola: przebieg bez zmian,23,0,accepted
+zawyżony wynik,23,1,mismatch
+zmieniony skrót stanu,23,1,mismatch
+zmieniony jeden obrót,23,1,mismatch
+zmieniony jeden klawisz,23,1,mismatch
+ucięty zapis,23,1,invalid
+zapis z innej jaskini,23,1,mismatch
+zgłoszenie szybsze niż rozgrywka,23,1,mismatch
+ponowne zgłoszenie przebiegu,23,1,409
+bon z obcym podpisem,23,1,BadSignature
+zmieniona kwota w bonie,23,1,BadSignature
+podwójna wypłata,23,1,AlreadyClaimed
+kontrola: przebieg bez zmian,24,0,accepted
+zawyżony wynik,24,1,mismatch
+zmieniony skrót stanu,24,1,mismatch
+zmieniony jeden obrót,24,1,mismatch
+zmieniony jeden klawisz,24,1,mismatch
+ucięty zapis,24,1,invalid
+zapis z innej jaskini,24,1,mismatch
+zgłoszenie szybsze niż rozgrywka,24,1,mismatch
+ponowne zgłoszenie przebiegu,24,1,409
+bon z obcym podpisem,24,1,BadSignature
+zmieniona kwota w bonie,24,1,BadSignature
+podwójna wypłata,24,1,AlreadyClaimed
+kontrola: przebieg bez zmian,25,0,accepted
+zawyżony wynik,25,1,mismatch
+zmieniony skrót stanu,25,1,mismatch
+zmieniony jeden obrót,25,1,mismatch
+zmieniony jeden klawisz,25,1,mismatch
+ucięty zapis,25,1,invalid
+zapis z innej jaskini,25,1,mismatch
+zgłoszenie szybsze niż rozgrywka,25,1,mismatch
+ponowne zgłoszenie przebiegu,25,1,409
+bon z obcym podpisem,25,1,BadSignature
+zmieniona kwota w bonie,25,1,BadSignature
+podwójna wypłata,25,1,AlreadyClaimed
+kontrola: przebieg bez zmian,26,0,accepted
+zawyżony wynik,26,1,mismatch
+zmieniony skrót stanu,26,1,mismatch
+zmieniony jeden obrót,26,1,mismatch
+zmieniony jeden klawisz,26,1,mismatch
+ucięty zapis,26,1,invalid
+zapis z innej jaskini,26,1,mismatch
+zgłoszenie szybsze niż rozgrywka,26,1,mismatch
+ponowne zgłoszenie przebiegu,26,1,409
+bon z obcym podpisem,26,1,BadSignature
+zmieniona kwota w bonie,26,1,BadSignature
+podwójna wypłata,26,1,AlreadyClaimed
+kontrola: przebieg bez zmian,27,0,accepted
+zawyżony wynik,27,1,mismatch
+zmieniony skrót stanu,27,1,mismatch
+zmieniony jeden obrót,27,1,mismatch
+zmieniony jeden klawisz,27,1,mismatch
+ucięty zapis,27,1,mismatch
+zapis z innej jaskini,27,1,mismatch
+zgłoszenie szybsze niż rozgrywka,27,1,mismatch
+ponowne zgłoszenie przebiegu,27,1,409
+bon z obcym podpisem,27,1,BadSignature
+zmieniona kwota w bonie,27,1,BadSignature
+podwójna wypłata,27,1,AlreadyClaimed
+kontrola: przebieg bez zmian,28,0,insufficient
+zawyżony wynik,28,1,mismatch
+zmieniony skrót stanu,28,1,mismatch
+zmieniony jeden obrót,28,1,mismatch
+zmieniony jeden klawisz,28,1,mismatch
+ucięty zapis,28,1,invalid
+zapis z innej jaskini,28,1,mismatch
+zgłoszenie szybsze niż rozgrywka,28,1,mismatch
+ponowne zgłoszenie przebiegu,28,1,409
+bon z obcym podpisem,28,1,BadSignature
+zmieniona kwota w bonie,28,1,BadSignature
+podwójna wypłata,28,1,AlreadyClaimed
+kontrola: przebieg bez zmian,29,0,accepted
+zawyżony wynik,29,1,mismatch
+zmieniony skrót stanu,29,1,mismatch
+zmieniony jeden obrót,29,1,mismatch
+zmieniony jeden klawisz,29,1,mismatch
+ucięty zapis,29,1,invalid
+zapis z innej jaskini,29,1,mismatch
+zgłoszenie szybsze niż rozgrywka,29,1,mismatch
+ponowne zgłoszenie przebiegu,29,1,409
+bon z obcym podpisem,29,1,BadSignature
+zmieniona kwota w bonie,29,1,BadSignature
+podwójna wypłata,29,1,AlreadyClaimed

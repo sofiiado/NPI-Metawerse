@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "date": "2026-12-25T14:32:19.278Z",
+    "node": "v22.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4
+  },
+  "deployGas": 1783677,
+  "first": {
+    "n": 50,
+    "mean": 122696.04,
+    "sd": 4835.892189004368,
+    "margin95": 1340.440926693362,
+    "min": 121983,
+    "median": 122019,
+    "p95": 122019,
+    "max": 156207
+  },
+  "next": {
+    "n": 50,
+    "mean": 87810.12,
+    "sd": 10.79047198755855,
+    "margin95": 2.990966238525605,
+    "min": 87771,
+    "median": 87819,
+    "p95": 87819,
+    "max": 87819
+  },
+  "storingLogOnChainGas": {
+    "bytes": 30605,
+    "calldataGas": 1242890
+  },
+  "fullPath": {
+    "verdict": "accepted",
+    "score": 334,
+    "transaction": "0x42f5510f5c0df5baaf05cfbddb8d3607ce2f88310c546fef4db501d3a86d8541",
+    "balance": "334000000000000000000",
+    "verifyMs": 270.8654089999982,
+    "payoutMs": 112.07575799999904
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "date": "2026-12-25T14:30:58.984Z",
+    "node": "v22.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4
+  },
+  "chromium": "159.0.8154.112",
+  "quickjsPackage": "0.32.0",
+  "summary": [
+    {
+      "engine": "Chromium",
+      "runs": 60,
+      "matches": 60,
+      "interval": [
+        0.9398260695220669,
+        0.9999999999999999
+      ]
+    },
+    {
+      "engine": "QuickJS",
+      "runs": 9,
+      "matches": 9,
+      "interval": [
+        0.7008472464490407,
+        1
+      ]
+    }
+  ]
+}

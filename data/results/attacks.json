@@ -1,0 +1,94 @@
+{
+  "environment": {
+    "date": "2026-12-25T14:30:49.545Z",
+    "node": "v22.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4
+  },
+  "summary": [
+    {
+      "attack": "kontrola: przebieg bez zmian",
+      "trials": 30,
+      "blocked": 0,
+      "low": 0,
+      "high": 0.113517091390478
+    },
+    {
+      "attack": "zawyżony wynik",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "zmieniony skrót stanu",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "zmieniony jeden obrót",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "zmieniony jeden klawisz",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "ucięty zapis",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "zapis z innej jaskini",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "zgłoszenie szybsze niż rozgrywka",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "ponowne zgłoszenie przebiegu",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "bon z obcym podpisem",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "zmieniona kwota w bonie",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    },
+    {
+      "attack": "podwójna wypłata",
+      "trials": 30,
+      "blocked": 30,
+      "low": 0.8864829086095221,
+      "high": 1
+    }
+  ]
+}
