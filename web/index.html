@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Głębia: kopalnia kryształów</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@300;500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div id="clock"><b id="time">3:00</b><span id="depth"></span></div>
+  <div id="score"><b id="points">0</b><span>okruchów</span><em id="combo"></em></div>
+  <div id="reticle"><i></i></div>
+  <div id="gain" aria-live="polite"></div>
+  <div id="pulse"><i id="pulse-fill"></i><span>Q</span></div>
+  <p id="hint"></p>
+</div>
+
+<main id="menu" class="panel">
+  <h1>Głębia</h1>
+  <p class="lead">Masz trzy minuty lampy. Drąż skałę, rozbijaj kryształy i wynieś jak najwięcej okruchów.</p>
+  <button id="start" type="button" disabled>Otwieram jaskinię…</button>
+  <dl class="keys">
+    <div><dt>W A S D</dt><dd>ruch</dd></div>
+    <div><dt>Mysz</dt><dd>rozglądanie</dd></div>
+    <div><dt>Lewy przycisk</dt><dd>kopanie</dd></div>
+    <div><dt>Q</dt><dd>impuls, który odsłania ukryte złoża</dd></div>
+    <div><dt>Spacja, Shift</dt><dd>skok, bieg</dd></div>
+  </dl>
+  <p class="tip">Celuj w jasny rdzeń kryształu. Pęka wtedy sześć razy szybciej.</p>
+  <div class="options">
+    <label>Czułość myszy <input id="sensitivity" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+    <label>Grafika <select id="quality"><option value="high">wysoka</option><option value="medium">średnia</option><option value="low">niska</option></select></label>
+    <label><input id="sound" type="checkbox" checked> Dźwięk</label>
+  </div>
+  <p id="mode" class="mode"></p>
+</main>
+
+<section id="pause" class="panel" hidden>
+  <h2>Przerwa</h2>
+  <p>Lampa czeka. Kliknij, aby wrócić do jaskini.</p>
+  <button id="resume" type="button">Wracam</button>
+  <button id="finish" type="button" class="quiet">Zakończ i sprawdź przebieg</button>
+</section>
+
+<section id="result" class="panel" hidden>
+  <h2 id="result-title">Sprawdzam przebieg</h2>
+  <p class="total"><b id="result-score">0</b> okruchów</p>
+  <ol id="steps"></ol>
+  <div id="signals"></div>
+  <p id="result-note"></p>
+  <button id="claim" type="button" hidden>Odbierz tokeny</button>
+  <button id="save" type="button" class="quiet" hidden>Kopiuj zapis do badań</button>
+  <button id="again" type="button" class="quiet">Nowa jaskinia</button>
+</section>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
