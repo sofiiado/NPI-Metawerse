@@ -20,10 +20,38 @@
   <p id="hint"></p>
 </div>
 
+<div id="hall-hud" hidden>
+  <div class="corner"><b>Wspólna grota</b><span id="hall-people" aria-live="polite"></span></div>
+  <div class="corner right"><b id="hall-crystals"></b><span id="hall-burned"></span></div>
+  <div id="talk" aria-live="polite"></div>
+  <form id="say" hidden><input id="say-text" maxlength="140" autocomplete="off" aria-label="Wiadomość do osób w grocie" placeholder="Napisz i naciśnij Enter"></form>
+  <p class="keysline">E sadzenie · F powitanie · Enter rozmowa · Esc menu</p>
+</div>
+
+<section id="hall-menu" class="panel" hidden>
+  <h2>Wspólna grota</h2>
+  <p>To miejsce jest jedno dla wszystkich. Kryształy posadzone za OKR zostają tu na stałe, bo zapisuje je łańcuch.</p>
+  <button id="hall-back" type="button">Wracam do groty</button>
+  <button id="hall-exit" type="button" class="quiet">Wyjdź do menu</button>
+</section>
+
+<section id="plant" class="panel" hidden>
+  <h2>Posadź kryształ</h2>
+  <p id="plant-balance" aria-live="polite"></p>
+  <div id="plant-sizes" class="choices" role="group" aria-label="Rozmiar"></div>
+  <div id="plant-tints" class="choices tints" role="group" aria-label="Kolor"></div>
+  <p id="plant-note" class="tip" aria-live="polite"></p>
+  <button id="plant-buy" type="button" disabled>Posadź</button>
+  <button id="plant-cancel" type="button" class="quiet">Wracam bez sadzenia</button>
+</section>
+
 <main id="menu" class="panel">
   <h1>Głębia</h1>
   <p class="lead">Masz trzy minuty lampy. Drąż skałę, rozbijaj kryształy i wynieś jak najwięcej okruchów.</p>
-  <button id="start" type="button" disabled>Otwieram jaskinię…</button>
+  <div class="ways">
+    <button id="start" type="button" disabled>Otwieram jaskinię…</button>
+    <button id="visit" type="button" class="quiet" hidden>Wspólna grota</button>
+  </div>
   <div id="wallet" hidden>
     <span id="wallet-text" aria-live="polite"></span>
     <button id="wallet-switch" type="button" class="link" hidden>Zmień sieć</button>
@@ -65,6 +93,7 @@
     <button id="watch" type="button" class="quiet" hidden>Pokaż OKR w MetaMasku</button>
     <button id="save" type="button" class="quiet" hidden>Kopiuj zapis do badań</button>
     <button id="again" type="button" class="quiet">Nowa jaskinia</button>
+    <button id="visit-after" type="button" class="quiet" hidden>Wspólna grota</button>
   </div>
 </section>
 

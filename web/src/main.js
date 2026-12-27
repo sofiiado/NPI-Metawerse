@@ -6,6 +6,7 @@ import { createAudio } from './audio.js';
 import { connect, encodeRun } from './backend.js';
 import { createWallet, explain } from './wallet.js';
 import { createHand } from './hand.js';
+import { createHallVisit } from './hall.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
@@ -49,6 +50,8 @@ let last = 0;
 let lastRun = null;
 let dragging = false;
 let frames = [];
+let hall = null;
+let talking = false;
 
 const show = (id, visible) => { $(id).hidden = !visible; };
 const short = (address) => `${address.slice(0, 6)}…${address.slice(-4)}`;
@@ -104,6 +107,22 @@ function tick(until = Infinity) {
     react(events);
   }
   if (sim.state.tick >= RUN_TICKS) complete();
+}
+
+function wander(until) {
+  let keys = latch;
+  latch = 0;
+  for (const code of held) keys |= BINDINGS[code] ?? 0;
+  const moved = hand.take(until);
+  pending[0] += moved[0];
+  pending[1] += moved[1];
+  const clamp = (v) => Math.max(-8191, Math.min(8191, Math.trunc(v)));
+  const turn = clamp(pending[0]);
+  const tilt = clamp(pending[1]);
+  pending[0] -= turn;
+  pending[1] -= tilt;
+  stage.remember();
+  hall.step(turn, tilt, keys);
 }
 
 function react(events) {
@@ -165,14 +184,22 @@ function loop(now) {
       tick(now - accumulator * 1000);
     }
     updateHud();
+  } else if (phase === 'hall') {
+    accumulator += dt;
+    while (accumulator >= 1 / TICK_RATE) {
+      accumulator -= 1 / TICK_RATE;
+      wander(now - accumulator * 1000);
+    }
   } else if (phase === 'menu') {
     idle(now);
   }
   const active = phase === 'playing' && mining;
   audio.drill(active, sim.state.aim.kind, sim.state.aim.onCore);
   audio.update(now / 1000);
-  const ahead = playing ? hand.waiting() : [0, 0];
-  stage.frame(dt, playing ? accumulator * TICK_RATE : 1, active, playing ? [pending[0] + ahead[0], pending[1] + ahead[1]] : ahead);
+  const walking = playing || phase === 'hall';
+  const ahead = walking ? hand.waiting() : [0, 0];
+  stage.frame(dt, walking ? accumulator * TICK_RATE : 1, active, walking ? [pending[0] + ahead[0], pending[1] + ahead[1]] : ahead);
+  if (hall && phase.startsWith('hall')) hall.frame(dt);
 }
 
 function prepare(seed) {
@@ -237,6 +264,68 @@ function resume() {
   capture();
 }
 
+function visit() {
+  audio.begin();
+  capture();
+  sim = null;
+  hall.enter();
+  sim = hall.sim;
+  stage.armed = false;
+  pending = [0, 0];
+  hand.clear();
+  held.clear();
+  accumulator = 0;
+  phase = 'hall';
+  for (const id of ['menu', 'result', 'hall-menu', 'plant']) show(id, false);
+  $('hud').className = 'visiting';
+  show('hud', true);
+  show('hall-hud', true);
+}
+
+function rest(panel = 'hall-menu') {
+  phase = 'hall-rest';
+  held.clear();
+  closeTalk();
+  show(panel, true);
+  show('hud', false);
+  show('hall-hud', false);
+  document.exitPointerLock?.();
+}
+
+function backToHall() {
+  phase = 'hall';
+  pending = [0, 0];
+  hand.clear();
+  show('hall-menu', false);
+  show('plant', false);
+  show('hud', true);
+  show('hall-hud', true);
+  capture();
+}
+
+function leaveHall() {
+  hall.leave();
+  $('hud').className = '';
+  for (const id of ['hud', 'hall-hud', 'hall-menu', 'plant']) show(id, false);
+  prepare(20261225);
+  phase = 'menu';
+  show('menu', true);
+}
+
+function openTalk() {
+  talking = true;
+  held.clear();
+  show('say', true);
+  $('say-text').focus();
+}
+
+function closeTalk() {
+  talking = false;
+  $('say-text').value = '';
+  $('say-text').blur();
+  show('say', false);
+}
+
 function step(text, state) {
   const li = document.createElement('li');
   li.textContent = text;
@@ -270,6 +359,7 @@ async function complete() {
   $('result-note').textContent = '';
   show('claim', false);
   show('watch', false);
+  show('visit-after', false);
   show('save', false);
   const ticks = sim.state.tick;
   const claim = { score: sim.state.score, digest: sim.digest(), checkpoints };
@@ -330,6 +420,7 @@ $('claim').addEventListener('click', async () => {
       : await wallet.claim(session.voucher, session.signature);
     show('watch', wallet.state.address === session.voucher.player);
     show('claim', false);
+    show('visit-after', true);
     step(`Tokeny wypłacone, transakcja ${hash.slice(0, 10)}…`, 'done');
   } catch (error) {
     $('claim').disabled = false;
@@ -355,10 +446,15 @@ $('save').addEventListener('click', async () => {
 
 const MOVE = 'getCoalescedEvents' in (window.PointerEvent?.prototype ?? {}) ? 'pointermove' : 'mousemove';
 document.addEventListener(MOVE, (e) => {
-  if (phase !== 'playing') return;
+  if (phase !== 'playing' && phase !== 'hall') return;
   if (document.pointerLockElement === canvas || dragging) hand.push(e);
 });
 canvas.addEventListener('mousedown', (e) => {
+  if (phase === 'hall') {
+    dragging = document.pointerLockElement !== canvas;
+    if (dragging) capture();
+    return;
+  }
   if (phase !== 'playing') return;
   if (document.pointerLockElement !== canvas) {
     dragging = true;
@@ -372,6 +468,24 @@ window.addEventListener('mouseup', () => {
 });
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 window.addEventListener('keydown', (e) => {
+  if (phase === 'hall') {
+    if (talking) {
+      if (e.code === 'Escape') closeTalk();
+      return;
+    }
+    if (e.code === 'Escape' || e.code === 'KeyP') rest();
+    else if (e.code === 'Enter') {
+      e.preventDefault();
+      openTalk();
+    } else if (e.code === 'KeyF' && !e.repeat) hall.wave();
+    else if (e.code === 'KeyE' && !e.repeat) hall.offer();
+    else if (e.code in BINDINGS) {
+      e.preventDefault();
+      if (!e.repeat) latch |= BINDINGS[e.code];
+      held.add(e.code);
+    }
+    return;
+  }
   if (phase !== 'playing') return;
   if (e.code === 'Escape' || e.code === 'KeyP') {
     document.exitPointerLock?.();
@@ -384,9 +498,13 @@ window.addEventListener('keydown', (e) => {
   held.add(e.code);
 });
 window.addEventListener('keyup', (e) => held.delete(e.code));
-window.addEventListener('blur', pause);
+window.addEventListener('blur', () => {
+  held.clear();
+  pause();
+});
 document.addEventListener('pointerlockchange', () => {
   if (!document.pointerLockElement && phase === 'playing') pause();
+  if (!document.pointerLockElement && phase === 'hall') rest();
 });
 
 for (const panel of document.querySelectorAll('.panel')) {
@@ -395,6 +513,17 @@ for (const panel of document.querySelectorAll('.panel')) {
   new ResizeObserver(mark).observe(panel);
   new MutationObserver(mark).observe(panel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
 }
+
+$('visit').addEventListener('click', visit);
+$('visit-after').addEventListener('click', visit);
+$('hall-back').addEventListener('click', backToHall);
+$('hall-exit').addEventListener('click', leaveHall);
+$('plant-cancel').addEventListener('click', backToHall);
+$('say').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if ($('say-text').value.trim()) hall.say($('say-text').value);
+  closeTalk();
+});
 
 $('quality').value = read('glebia-grafika', 'high');
 $('sensitivity').value = read('glebia-czulosc', '1');
@@ -406,7 +535,11 @@ $('sensitivity').addEventListener('change', (e) => store('glebia-czulosc', e.tar
 $('sound').addEventListener('change', (e) => audio.mute(!e.target.checked));
 
 backend = await connect();
-if (backend.online) wallet = await createWallet(backend.info, showWallet);
+if (backend.online) {
+  wallet = await createWallet(backend.info, showWallet);
+  hall = createHallVisit({ stage, backend, wallet, release: rest, onLeave: backToHall });
+  show('visit', true);
+}
 $('mode').textContent = backend.online
   ? `Połączono z siecią ${backend.info.network}. Potwierdzony wynik zamienisz na tokeny OKR.`
   : 'Wersja pokazowa: weryfikacja działa w przeglądarce, bez wypłaty tokenów.';
@@ -417,5 +550,5 @@ $('start').textContent = startLabel();
 requestAnimationFrame(loop);
 
 if (new URLSearchParams(location.search).has('test')) {
-  window.glebia = { THREE, stage, get sim() { return sim; }, set phase(v) { phase = v; }, prepare, tick };
+  window.glebia = { THREE, stage, visit, get sim() { return sim; }, set phase(v) { phase = v; }, prepare, tick };
 }

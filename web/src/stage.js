@@ -53,6 +53,9 @@ export class Stage {
     this.power = 0;
     this.armed = false;
     this.time = 0;
+    this.scale = 1;
+    this.pace = 16;
+    this.checked = 0;
     this.setQuality(quality);
     window.addEventListener('resize', () => this.resize());
   }
@@ -154,10 +157,21 @@ export class Stage {
     this.resize();
   }
 
+  adapt(dt) {
+    this.pace += (dt * 1000 - this.pace) * 0.04;
+    this.checked += dt;
+    if (this.checked < 2.5) return;
+    this.checked = 0;
+    const scale = this.pace > 24 ? Math.max(0.6, this.scale - 0.1) : this.pace < 13 ? Math.min(1, this.scale + 0.1) : this.scale;
+    if (scale === this.scale) return;
+    this.scale = scale;
+    this.resize();
+  }
+
   resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const ratio = Math.min(window.devicePixelRatio * (this.settings.ratio < 1 ? this.settings.ratio : 1), this.settings.ratio);
+    const ratio = Math.min(window.devicePixelRatio * (this.settings.ratio < 1 ? this.settings.ratio : 1), this.settings.ratio) * this.scale;
     this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h, false);
     this.composer?.setPixelRatio(ratio);
@@ -203,6 +217,7 @@ export class Stage {
   }
 
   frame(dt, blend, active, extra) {
+    this.adapt(dt);
     this.tool.group.visible = this.armed;
     this.time += dt;
     const t = this.time;

@@ -24,7 +24,20 @@ const remote = (info) => ({
   info,
   begin: (player) => post('/api/sessions', { player }),
   submit: (session, run) => post('/api/runs', { runId: session.runId, ...run }),
-  claim: (runId) => post('/api/claims', { runId })
+  claim: (runId) => post('/api/claims', { runId }),
+  balance: async (player) => BigInt((await post('/api/hall/balance', { player })).balance),
+  fee: (player) => post('/api/hall/fee', { player }),
+  async plant(hash) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return (await post('/api/hall/plants', { hash })).plant;
+      } catch (error) {
+        if (attempt >= 5) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+      }
+    }
+  },
+  live: () => new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/hall/live`)
 });
 
 export const encodeRun = (bytes, claim) => ({ log: toBase64(bytes), claim });

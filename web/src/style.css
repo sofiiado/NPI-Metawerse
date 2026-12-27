@@ -45,6 +45,24 @@ button.link:hover { background: none; box-shadow: none; color: var(--ink); }
 .options input[type=range] { width: 110px; }
 .options input, .options select { accent-color: var(--lamp); }
 .options select { font: inherit; font-size: 16px; color: var(--ink); background: #14262c; border: 1px solid #38525a; border-radius: 4px; padding: 4px 8px; }
+.ways { display: flex; flex-wrap: wrap; gap: 10px; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.choices button { min-height: 44px; padding: 0 16px; font-size: 16px; color: var(--ink); background: rgb(255 255 255 / .09); box-shadow: none; }
+.choices button[aria-pressed=true] { outline: 2px solid var(--glow); }
+.tints button { width: 44px; padding: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--tint) 45%, rgb(0 0 0 / .5) 120%); }
+
+#hall-hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 0 14px rgb(2 10 14 / .9); }
+.corner { position: absolute; top: 28px; left: 34px; }
+.corner.right { left: auto; right: 34px; text-align: right; }
+.corner b { display: block; font-weight: 400; font-size: 40px; line-height: 1; }
+.corner span, .keysline { color: var(--soft); font-size: 15px; }
+.keysline { position: absolute; right: 34px; bottom: 24px; margin: 0; }
+#talk { position: absolute; left: 34px; bottom: 78px; width: min(420px, 70vw); display: grid; gap: 4px; font-size: 16px; overflow-wrap: anywhere; }
+#talk p { margin: 0; }
+#talk b { font: 600 15px Figtree, sans-serif; color: var(--glow); }
+#say { position: absolute; left: 34px; bottom: 28px; pointer-events: auto; }
+#say input { width: min(420px, 70vw); font: inherit; color: var(--ink); background: rgb(4 12 16 / .85); border: 1px solid #38525a; border-radius: 4px; padding: 8px 12px; }
+#hud.visiting > :not(#reticle, #hint) { display: none; }
 
 #hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 0 14px rgb(2 10 14 / .9); }
 #hud b { display: block; font-weight: 300; font-size: 64px; line-height: .85; font-variant-numeric: tabular-nums; }

@@ -106,6 +106,30 @@ export async function createWallet(info, onChange) {
       await tx.wait();
       return tx.hash;
     },
+    async sign(text) {
+      if (state.address) {
+        const { hexlify, toUtf8Bytes } = await import('ethers');
+        return provider.request({ method: 'personal_sign', params: [hexlify(toUtf8Bytes(text)), state.address] });
+      }
+      const { Wallet } = await import('ethers');
+      await wallet.guest();
+      return new Wallet(memory.get(SECRET)).signMessage(text);
+    },
+    async pay(to, amount) {
+      const { BrowserProvider, Contract, JsonRpcProvider, Wallet } = await import('ethers');
+      let signer;
+      if (state.address) {
+        if (await readChain() !== expected) await switchChain();
+        signer = await new BrowserProvider(provider).getSigner(state.address);
+      } else {
+        if (!info.rpc) throw new Error('Do zakupu w tej sieci potrzebny jest MetaMask.');
+        await wallet.guest();
+        signer = new Wallet(memory.get(SECRET), new JsonRpcProvider(info.rpc));
+      }
+      const tx = await new Contract(info.token, ['function transfer(address to, uint256 amount) returns (bool)'], signer).transfer(to, amount);
+      const receipt = await tx.wait();
+      return receipt.hash;
+    },
     async watchToken() {
       if (await readChain() !== expected) await switchChain();
       return provider.request({ method: 'wallet_watchAsset', params: { type: 'ERC20', options: { address: info.token, symbol: 'OKR', decimals: 18 } } });
