@@ -29,6 +29,8 @@ Gdy MetaMask jest zainstalowany, przycisk „Połącz MetaMask” w menu prosi o
 2. Wpisz klucze trzech osobnych portfeli testowych. `OWNER_KEY` i `RELAYER_KEY` potrzebują testowego ETH z kranu.
 3. Uruchom `npm run build`, `npm run deploy` i `npm run server`.
 
+Jeśli klucz weryfikatora mógł zobaczyć ktoś obcy, uruchom `npm run rotate` i ponownie `npm run server`. Polecenie tworzy nowy klucz, wpisuje go do `.env` i zmienia weryfikatora w kontrakcie, więc bony podpisane starym kluczem przestają działać.
+
 Nie używaj kluczy portfela, na którym są prawdziwe środki.
 
 ## Sterowanie

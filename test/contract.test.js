@@ -1,6 +1,11 @@
 import test, { before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { Contract, Wallet, hexlify, randomBytes } from 'ethers';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { rotateVerifier } from '../scripts/rotate-verifier.js';
+import { readKey } from '../scripts/keys.js';
 import { startChain, testWallet } from '../scripts/chain.js';
 import { artifact, deployMine } from '../scripts/deployment.js';
 import { createVoucher, domainOf, hashVoucher, signVoucher } from '../verifier/voucher.js';
@@ -98,4 +103,22 @@ test('pauza i wymiana weryfikatora odcinają stare bony', async () => {
   await (await mine.connect(owner).unpause()).wait();
   await (await mine.connect(owner).setVerifier(outsider.address)).wait();
   await refuses(mine.claim.staticCall(v, s), 'BadSignature');
+});
+
+test('wymiana klucza zapisuje nowy klucz i unieważnia stary', async () => {
+  const envFile = join(mkdtempSync(join(tmpdir(), 'glebia-')), '.env');
+  writeFileSync(envFile, `OWNER_KEY=a\r\nVERIFIER_KEY=${verifier.privateKey}\r\nPORT=1\r\n`);
+  const result = await rotateVerifier({ rpc: chain.rpc, ownerKey: owner.privateKey, mine: await mine.getAddress(), envFile });
+  const text = readFileSync(envFile, 'utf8');
+  const fresh = new Wallet(/VERIFIER_KEY=(0x[0-9a-f]{64})\r\nPORT=1/.exec(text)[1]);
+  assert.equal(result.previous, verifier.address);
+  assert.equal(await mine.verifier(), fresh.address);
+  const v = await make();
+  await refuses(mine.claim.staticCall(v, await signVoucher(verifier, domain, v)), 'BadSignature');
+  await mine.claim.staticCall(v, await signVoucher(fresh, domain, v));
+});
+
+test('klucz działa bez przedrostka, a błędny nie trafia do komunikatu', () => {
+  assert.equal(readKey('K', { K: owner.privateKey.slice(2) }), owner.privateKey);
+  assert.throws(() => readKey('K', { K: 'tajne123' }), (error) => !error.message.includes('tajne123'));
 });
