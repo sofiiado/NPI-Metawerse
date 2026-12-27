@@ -1,0 +1,150 @@
+{
+  "environment": {
+    "date": "2026-12-27T09:39:46.197Z",
+    "node": "v22.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4
+  },
+  "load": [
+    {
+      "people": 2,
+      "samples": 240,
+      "meanMs": 58.87555636249999,
+      "margin95": 0.7104437180168794,
+      "medianMs": 60.14291800000046,
+      "p95Ms": 65.291293,
+      "maxMs": 67.77388699999983,
+      "kilobytesPerSecond": 0.7836939259484546,
+      "cpuShare": 0.012494155675021847
+    },
+    {
+      "people": 8,
+      "samples": 6720,
+      "meanMs": 48.678924851041515,
+      "margin95": 0.25264973251355444,
+      "medianMs": 47.82269499999893,
+      "p95Ms": 65.05720900000051,
+      "maxMs": 68.17450599999938,
+      "kilobytesPerSecond": 2.2829551480956143,
+      "cpuShare": 0.019505509510582802
+    },
+    {
+      "people": 16,
+      "samples": 28800,
+      "meanMs": 56.060066108854585,
+      "margin95": 0.13628042718749486,
+      "medianMs": 55.9515250000004,
+      "p95Ms": 71.66176599999744,
+      "maxMs": 73.06879900000058,
+      "kilobytesPerSecond": 4.334672557752405,
+      "cpuShare": 0.025484430571622856
+    },
+    {
+      "people": 32,
+      "samples": 118048,
+      "meanMs": 29.27122795667011,
+      "margin95": 0.15806038840770759,
+      "medianMs": 18.465558999996574,
+      "p95Ms": 84.9254129999972,
+      "maxMs": 85.91002699999808,
+      "kilobytesPerSecond": 8.393087938481314,
+      "cpuShare": 0.027630706938555457
+    },
+    {
+      "people": 64,
+      "samples": 475776,
+      "meanMs": 71.20017744067766,
+      "margin95": 0.0847642463648254,
+      "medianMs": 85.60439400000178,
+      "p95Ms": 86.88126399999601,
+      "maxMs": 89.72836200000165,
+      "kilobytesPerSecond": 16.40436290112153,
+      "cpuShare": 0.0413253611466208
+    }
+  ],
+  "attacks": [
+    {
+      "attack": "przelew do innego adresu",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "token innego kontraktu",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "za niska kwota",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "ponowne zgłoszenie przelewu",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "cudzy adres w podpisie",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "podpis z innej wizyty",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    }
+  ],
+  "honestSignatures": {
+    "tries": 30,
+    "accepted": 30,
+    "interval": [
+      0.8864829086095221,
+      1
+    ]
+  },
+  "rebuild": {
+    "purchases": 48,
+    "identical": 48,
+    "interval": [
+      0.9258973488472576,
+      0.9999999999999999
+    ],
+    "burnedEqual": true,
+    "moved": 22,
+    "scanMs": 28.345103999999992
+  },
+  "purchaseGas": {
+    "n": 48,
+    "mean": 34667.25,
+    "sd": 2468.17240078565,
+    "margin95": 698.25,
+    "min": 34311,
+    "median": 34311,
+    "p95": 34311,
+    "max": 51411
+  }
+}

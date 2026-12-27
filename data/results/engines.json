@@ -1,8 +1,8 @@
 {
   "environment": {
-    "date": "2026-12-25T14:30:58.984Z",
+    "date": "2026-12-27T09:38:35.881Z",
     "node": "v22.24.0",
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
     "cores": 4
   },
   "chromium": "159.0.8154.112",
@@ -10,6 +10,24 @@
   "summary": [
     {
       "engine": "Chromium",
+      "runs": 60,
+      "matches": 60,
+      "interval": [
+        0.9398260695220669,
+        0.9999999999999999
+      ]
+    },
+    {
+      "engine": "SpiderMonkey",
+      "runs": 60,
+      "matches": 60,
+      "interval": [
+        0.9398260695220669,
+        0.9999999999999999
+      ]
+    },
+    {
+      "engine": "JavaScriptCore",
       "runs": 60,
       "matches": 60,
       "interval": [

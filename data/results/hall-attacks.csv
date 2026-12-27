@@ -1,0 +1,181 @@
+attack,attempt,blocked
+przelew do innego adresu,0,1
+przelew do innego adresu,1,1
+przelew do innego adresu,2,1
+przelew do innego adresu,3,1
+przelew do innego adresu,4,1
+przelew do innego adresu,5,1
+przelew do innego adresu,6,1
+przelew do innego adresu,7,1
+przelew do innego adresu,8,1
+przelew do innego adresu,9,1
+przelew do innego adresu,10,1
+przelew do innego adresu,11,1
+przelew do innego adresu,12,1
+przelew do innego adresu,13,1
+przelew do innego adresu,14,1
+przelew do innego adresu,15,1
+przelew do innego adresu,16,1
+przelew do innego adresu,17,1
+przelew do innego adresu,18,1
+przelew do innego adresu,19,1
+przelew do innego adresu,20,1
+przelew do innego adresu,21,1
+przelew do innego adresu,22,1
+przelew do innego adresu,23,1
+przelew do innego adresu,24,1
+przelew do innego adresu,25,1
+przelew do innego adresu,26,1
+przelew do innego adresu,27,1
+przelew do innego adresu,28,1
+przelew do innego adresu,29,1
+token innego kontraktu,0,1
+token innego kontraktu,1,1
+token innego kontraktu,2,1
+token innego kontraktu,3,1
+token innego kontraktu,4,1
+token innego kontraktu,5,1
+token innego kontraktu,6,1
+token innego kontraktu,7,1
+token innego kontraktu,8,1
+token innego kontraktu,9,1
+token innego kontraktu,10,1
+token innego kontraktu,11,1
+token innego kontraktu,12,1
+token innego kontraktu,13,1
+token innego kontraktu,14,1
+token innego kontraktu,15,1
+token innego kontraktu,16,1
+token innego kontraktu,17,1
+token innego kontraktu,18,1
+token innego kontraktu,19,1
+token innego kontraktu,20,1
+token innego kontraktu,21,1
+token innego kontraktu,22,1
+token innego kontraktu,23,1
+token innego kontraktu,24,1
+token innego kontraktu,25,1
+token innego kontraktu,26,1
+token innego kontraktu,27,1
+token innego kontraktu,28,1
+token innego kontraktu,29,1
+za niska kwota,0,1
+za niska kwota,1,1
+za niska kwota,2,1
+za niska kwota,3,1
+za niska kwota,4,1
+za niska kwota,5,1
+za niska kwota,6,1
+za niska kwota,7,1
+za niska kwota,8,1
+za niska kwota,9,1
+za niska kwota,10,1
+za niska kwota,11,1
+za niska kwota,12,1
+za niska kwota,13,1
+za niska kwota,14,1
+za niska kwota,15,1
+za niska kwota,16,1
+za niska kwota,17,1
+za niska kwota,18,1
+za niska kwota,19,1
+za niska kwota,20,1
+za niska kwota,21,1
+za niska kwota,22,1
+za niska kwota,23,1
+za niska kwota,24,1
+za niska kwota,25,1
+za niska kwota,26,1
+za niska kwota,27,1
+za niska kwota,28,1
+za niska kwota,29,1
+ponowne zgłoszenie przelewu,0,1
+ponowne zgłoszenie przelewu,1,1
+ponowne zgłoszenie przelewu,2,1
+ponowne zgłoszenie przelewu,3,1
+ponowne zgłoszenie przelewu,4,1
+ponowne zgłoszenie przelewu,5,1
+ponowne zgłoszenie przelewu,6,1
+ponowne zgłoszenie przelewu,7,1
+ponowne zgłoszenie przelewu,8,1
+ponowne zgłoszenie przelewu,9,1
+ponowne zgłoszenie przelewu,10,1
+ponowne zgłoszenie przelewu,11,1
+ponowne zgłoszenie przelewu,12,1
+ponowne zgłoszenie przelewu,13,1
+ponowne zgłoszenie przelewu,14,1
+ponowne zgłoszenie przelewu,15,1
+ponowne zgłoszenie przelewu,16,1
+ponowne zgłoszenie przelewu,17,1
+ponowne zgłoszenie przelewu,18,1
+ponowne zgłoszenie przelewu,19,1
+ponowne zgłoszenie przelewu,20,1
+ponowne zgłoszenie przelewu,21,1
+ponowne zgłoszenie przelewu,22,1
+ponowne zgłoszenie przelewu,23,1
+ponowne zgłoszenie przelewu,24,1
+ponowne zgłoszenie przelewu,25,1
+ponowne zgłoszenie przelewu,26,1
+ponowne zgłoszenie przelewu,27,1
+ponowne zgłoszenie przelewu,28,1
+ponowne zgłoszenie przelewu,29,1
+cudzy adres w podpisie,0,1
+cudzy adres w podpisie,1,1
+cudzy adres w podpisie,2,1
+cudzy adres w podpisie,3,1
+cudzy adres w podpisie,4,1
+cudzy adres w podpisie,5,1
+cudzy adres w podpisie,6,1
+cudzy adres w podpisie,7,1
+cudzy adres w podpisie,8,1
+cudzy adres w podpisie,9,1
+cudzy adres w podpisie,10,1
+cudzy adres w podpisie,11,1
+cudzy adres w podpisie,12,1
+cudzy adres w podpisie,13,1
+cudzy adres w podpisie,14,1
+cudzy adres w podpisie,15,1
+cudzy adres w podpisie,16,1
+cudzy adres w podpisie,17,1
+cudzy adres w podpisie,18,1
+cudzy adres w podpisie,19,1
+cudzy adres w podpisie,20,1
+cudzy adres w podpisie,21,1
+cudzy adres w podpisie,22,1
+cudzy adres w podpisie,23,1
+cudzy adres w podpisie,24,1
+cudzy adres w podpisie,25,1
+cudzy adres w podpisie,26,1
+cudzy adres w podpisie,27,1
+cudzy adres w podpisie,28,1
+cudzy adres w podpisie,29,1
+podpis z innej wizyty,0,1
+podpis z innej wizyty,1,1
+podpis z innej wizyty,2,1
+podpis z innej wizyty,3,1
+podpis z innej wizyty,4,1
+podpis z innej wizyty,5,1
+podpis z innej wizyty,6,1
+podpis z innej wizyty,7,1
+podpis z innej wizyty,8,1
+podpis z innej wizyty,9,1
+podpis z innej wizyty,10,1
+podpis z innej wizyty,11,1
+podpis z innej wizyty,12,1
+podpis z innej wizyty,13,1
+podpis z innej wizyty,14,1
+podpis z innej wizyty,15,1
+podpis z innej wizyty,16,1
+podpis z innej wizyty,17,1
+podpis z innej wizyty,18,1
+podpis z innej wizyty,19,1
+podpis z innej wizyty,20,1
+podpis z innej wizyty,21,1
+podpis z innej wizyty,22,1
+podpis z innej wizyty,23,1
+podpis z innej wizyty,24,1
+podpis z innej wizyty,25,1
+podpis z innej wizyty,26,1
+podpis z innej wizyty,27,1
+podpis z innej wizyty,28,1
+podpis z innej wizyty,29,1
