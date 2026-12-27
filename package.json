@@ -14,6 +14,8 @@
     "compile": "node scripts/compile.js",
     "chain": "hardhat node",
     "deploy": "node --env-file=.env scripts/deploy.js",
+    "deploy:targ": "node --env-file=.env scripts/deploy-market.js",
+    "update": "node scripts/update.js",
     "server": "node --env-file=.env verifier/server.js",
     "demo": "npm run build && node scripts/demo.js",
     "test": "node --test test/*.test.js",
@@ -26,7 +28,10 @@
     "exp:engines": "node experiments/engines.js",
     "audit": "node scripts/audit.js",
     "rotate": "node --env-file=.env scripts/rotate-verifier.js",
-    "exp:hall": "node experiments/hall.js"
+    "exp:hall": "node experiments/hall.js",
+    "exp:market": "node experiments/market.js",
+    "exp:storage": "node experiments/storage.js",
+    "exp:vr": "node experiments/vr.js"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.6.1",
@@ -37,6 +42,7 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "hardhat": "^2.30.0",
+    "iwer": "^2.10.0",
     "playwright": "^1.66.1",
     "quickjs-emscripten": "^0.32.0",
     "solc": "^0.8.39",

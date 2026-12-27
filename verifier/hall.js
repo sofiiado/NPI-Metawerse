@@ -6,6 +6,7 @@ import { WebSocketServer } from 'ws';
 import { settle } from '../hall/ledger.js';
 import { decodePlant, SINK } from '../hall/offer.js';
 import { entryText } from '../hall/entry.js';
+import { scanLogs } from './scan.js';
 import { Refusal } from './service.js';
 
 const TRANSFER = id('Transfer(address,address,uint256)');
@@ -69,20 +70,13 @@ export async function createLedger({ provider, token, start, file }) {
     },
     async scan() {
       const latest = await provider.getBlockNumber();
-      let from = Math.max(start, scanned - 10);
-      let span = 10000;
-      while (from <= latest) {
-        const to = Math.min(latest, from + span - 1);
-        try {
-          const logs = await provider.getLogs({ address: token, topics: [TRANSFER, null, TO_SINK], fromBlock: from, toBlock: to });
+      await scanLogs({
+        provider, filter: { address: token, topics: [TRANSFER, null, TO_SINK] }, from: Math.max(start, scanned - 10), to: latest,
+        onLogs: (logs, end) => {
           add(logs.map((log) => readTransfer(log, token)).filter(Boolean));
-          scanned = to;
-          from = to + 1;
-        } catch (error) {
-          if (span <= 500) throw error;
-          span = Math.floor(span / 4);
+          scanned = end;
         }
-      }
+      });
       await save();
       return world;
     }
@@ -208,6 +202,7 @@ export function attachPresence(server, { world, now = Date.now }) {
       return peers.size;
     },
     refresh: () => broadcast({ type: 'world', world: world() }),
+    trade: () => broadcast({ type: 'market' }),
     close() {
       clearInterval(ticker);
       clearInterval(pulse);

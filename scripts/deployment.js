@@ -17,3 +17,10 @@ export async function deployMine(owner, verifier, limits = LIMITS) {
   const token = await new Contract(address, abi, owner).token();
   return { network: NETWORKS[chainId] ?? `sieć ${chainId}`, chainId: Number(chainId), mine: address, token, transaction: receipt.hash, block: receipt.blockNumber };
 }
+
+export async function deployMarket(owner, mine) {
+  const { abi, bytecode } = artifact('Targ');
+  const market = await new ContractFactory(abi, bytecode, owner).deploy(mine);
+  const receipt = await market.deploymentTransaction().wait();
+  return { market: await market.getAddress(), marketTransaction: receipt.hash, marketBlock: receipt.blockNumber };
+}

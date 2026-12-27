@@ -31,7 +31,7 @@ for (const p of problems) console.error(p.formattedMessage);
 if (problems.some((p) => p.severity === 'error')) process.exit(1);
 
 mkdirSync(new URL('artifacts/', root), { recursive: true });
-for (const name of ['Okruch', 'Kopalnia']) {
+for (const name of ['Okruch', 'Kopalnia', 'Targ']) {
   const { abi, evm } = output.contracts[`contracts/${name}.sol`][name];
   writeFileSync(new URL(`artifacts/${name}.json`, root), JSON.stringify({ name, abi, bytecode: `0x${evm.bytecode.object}` }, null, 2));
   console.log(`${name}: ${evm.bytecode.object.length / 2} B`);
