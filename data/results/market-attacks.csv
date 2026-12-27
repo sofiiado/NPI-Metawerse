@@ -1,0 +1,331 @@
+attack,attempt,blocked,reason
+okaz bez wypłaconego przebiegu,0,1,NotPaidOut
+okaz bez wypłaconego przebiegu,1,1,NotPaidOut
+okaz bez wypłaconego przebiegu,2,1,NotPaidOut
+okaz bez wypłaconego przebiegu,3,1,NotPaidOut
+okaz bez wypłaconego przebiegu,4,1,NotPaidOut
+okaz bez wypłaconego przebiegu,5,1,NotPaidOut
+okaz bez wypłaconego przebiegu,6,1,NotPaidOut
+okaz bez wypłaconego przebiegu,7,1,NotPaidOut
+okaz bez wypłaconego przebiegu,8,1,NotPaidOut
+okaz bez wypłaconego przebiegu,9,1,NotPaidOut
+okaz bez wypłaconego przebiegu,10,1,NotPaidOut
+okaz bez wypłaconego przebiegu,11,1,NotPaidOut
+okaz bez wypłaconego przebiegu,12,1,NotPaidOut
+okaz bez wypłaconego przebiegu,13,1,NotPaidOut
+okaz bez wypłaconego przebiegu,14,1,NotPaidOut
+okaz bez wypłaconego przebiegu,15,1,NotPaidOut
+okaz bez wypłaconego przebiegu,16,1,NotPaidOut
+okaz bez wypłaconego przebiegu,17,1,NotPaidOut
+okaz bez wypłaconego przebiegu,18,1,NotPaidOut
+okaz bez wypłaconego przebiegu,19,1,NotPaidOut
+okaz bez wypłaconego przebiegu,20,1,NotPaidOut
+okaz bez wypłaconego przebiegu,21,1,NotPaidOut
+okaz bez wypłaconego przebiegu,22,1,NotPaidOut
+okaz bez wypłaconego przebiegu,23,1,NotPaidOut
+okaz bez wypłaconego przebiegu,24,1,NotPaidOut
+okaz bez wypłaconego przebiegu,25,1,NotPaidOut
+okaz bez wypłaconego przebiegu,26,1,NotPaidOut
+okaz bez wypłaconego przebiegu,27,1,NotPaidOut
+okaz bez wypłaconego przebiegu,28,1,NotPaidOut
+okaz bez wypłaconego przebiegu,29,1,NotPaidOut
+okaz z podrobionym wynikiem,0,1,BadSignature
+okaz z podrobionym wynikiem,1,1,BadSignature
+okaz z podrobionym wynikiem,2,1,BadSignature
+okaz z podrobionym wynikiem,3,1,BadSignature
+okaz z podrobionym wynikiem,4,1,BadSignature
+okaz z podrobionym wynikiem,5,1,BadSignature
+okaz z podrobionym wynikiem,6,1,BadSignature
+okaz z podrobionym wynikiem,7,1,BadSignature
+okaz z podrobionym wynikiem,8,1,BadSignature
+okaz z podrobionym wynikiem,9,1,BadSignature
+okaz z podrobionym wynikiem,10,1,BadSignature
+okaz z podrobionym wynikiem,11,1,BadSignature
+okaz z podrobionym wynikiem,12,1,BadSignature
+okaz z podrobionym wynikiem,13,1,BadSignature
+okaz z podrobionym wynikiem,14,1,BadSignature
+okaz z podrobionym wynikiem,15,1,BadSignature
+okaz z podrobionym wynikiem,16,1,BadSignature
+okaz z podrobionym wynikiem,17,1,BadSignature
+okaz z podrobionym wynikiem,18,1,BadSignature
+okaz z podrobionym wynikiem,19,1,BadSignature
+okaz z podrobionym wynikiem,20,1,BadSignature
+okaz z podrobionym wynikiem,21,1,BadSignature
+okaz z podrobionym wynikiem,22,1,BadSignature
+okaz z podrobionym wynikiem,23,1,BadSignature
+okaz z podrobionym wynikiem,24,1,BadSignature
+okaz z podrobionym wynikiem,25,1,BadSignature
+okaz z podrobionym wynikiem,26,1,BadSignature
+okaz z podrobionym wynikiem,27,1,BadSignature
+okaz z podrobionym wynikiem,28,1,BadSignature
+okaz z podrobionym wynikiem,29,1,BadSignature
+okaz z cudzego przebiegu,0,1,NotFinder
+okaz z cudzego przebiegu,1,1,NotFinder
+okaz z cudzego przebiegu,2,1,NotFinder
+okaz z cudzego przebiegu,3,1,NotFinder
+okaz z cudzego przebiegu,4,1,NotFinder
+okaz z cudzego przebiegu,5,1,NotFinder
+okaz z cudzego przebiegu,6,1,NotFinder
+okaz z cudzego przebiegu,7,1,NotFinder
+okaz z cudzego przebiegu,8,1,NotFinder
+okaz z cudzego przebiegu,9,1,NotFinder
+okaz z cudzego przebiegu,10,1,NotFinder
+okaz z cudzego przebiegu,11,1,NotFinder
+okaz z cudzego przebiegu,12,1,NotFinder
+okaz z cudzego przebiegu,13,1,NotFinder
+okaz z cudzego przebiegu,14,1,NotFinder
+okaz z cudzego przebiegu,15,1,NotFinder
+okaz z cudzego przebiegu,16,1,NotFinder
+okaz z cudzego przebiegu,17,1,NotFinder
+okaz z cudzego przebiegu,18,1,NotFinder
+okaz z cudzego przebiegu,19,1,NotFinder
+okaz z cudzego przebiegu,20,1,NotFinder
+okaz z cudzego przebiegu,21,1,NotFinder
+okaz z cudzego przebiegu,22,1,NotFinder
+okaz z cudzego przebiegu,23,1,NotFinder
+okaz z cudzego przebiegu,24,1,NotFinder
+okaz z cudzego przebiegu,25,1,NotFinder
+okaz z cudzego przebiegu,26,1,NotFinder
+okaz z cudzego przebiegu,27,1,NotFinder
+okaz z cudzego przebiegu,28,1,NotFinder
+okaz z cudzego przebiegu,29,1,NotFinder
+drugi okaz z tego samego przebiegu,0,1,AlreadyKept
+drugi okaz z tego samego przebiegu,1,1,AlreadyKept
+drugi okaz z tego samego przebiegu,2,1,AlreadyKept
+drugi okaz z tego samego przebiegu,3,1,AlreadyKept
+drugi okaz z tego samego przebiegu,4,1,AlreadyKept
+drugi okaz z tego samego przebiegu,5,1,AlreadyKept
+drugi okaz z tego samego przebiegu,6,1,AlreadyKept
+drugi okaz z tego samego przebiegu,7,1,AlreadyKept
+drugi okaz z tego samego przebiegu,8,1,AlreadyKept
+drugi okaz z tego samego przebiegu,9,1,AlreadyKept
+drugi okaz z tego samego przebiegu,10,1,AlreadyKept
+drugi okaz z tego samego przebiegu,11,1,AlreadyKept
+drugi okaz z tego samego przebiegu,12,1,AlreadyKept
+drugi okaz z tego samego przebiegu,13,1,AlreadyKept
+drugi okaz z tego samego przebiegu,14,1,AlreadyKept
+drugi okaz z tego samego przebiegu,15,1,AlreadyKept
+drugi okaz z tego samego przebiegu,16,1,AlreadyKept
+drugi okaz z tego samego przebiegu,17,1,AlreadyKept
+drugi okaz z tego samego przebiegu,18,1,AlreadyKept
+drugi okaz z tego samego przebiegu,19,1,AlreadyKept
+drugi okaz z tego samego przebiegu,20,1,AlreadyKept
+drugi okaz z tego samego przebiegu,21,1,AlreadyKept
+drugi okaz z tego samego przebiegu,22,1,AlreadyKept
+drugi okaz z tego samego przebiegu,23,1,AlreadyKept
+drugi okaz z tego samego przebiegu,24,1,AlreadyKept
+drugi okaz z tego samego przebiegu,25,1,AlreadyKept
+drugi okaz z tego samego przebiegu,26,1,AlreadyKept
+drugi okaz z tego samego przebiegu,27,1,AlreadyKept
+drugi okaz z tego samego przebiegu,28,1,AlreadyKept
+drugi okaz z tego samego przebiegu,29,1,AlreadyKept
+sprzedaż cudzego okazu,0,1,NotOwner
+sprzedaż cudzego okazu,1,1,NotOwner
+sprzedaż cudzego okazu,2,1,NotOwner
+sprzedaż cudzego okazu,3,1,NotOwner
+sprzedaż cudzego okazu,4,1,NotOwner
+sprzedaż cudzego okazu,5,1,NotOwner
+sprzedaż cudzego okazu,6,1,NotOwner
+sprzedaż cudzego okazu,7,1,NotOwner
+sprzedaż cudzego okazu,8,1,NotOwner
+sprzedaż cudzego okazu,9,1,NotOwner
+sprzedaż cudzego okazu,10,1,NotOwner
+sprzedaż cudzego okazu,11,1,NotOwner
+sprzedaż cudzego okazu,12,1,NotOwner
+sprzedaż cudzego okazu,13,1,NotOwner
+sprzedaż cudzego okazu,14,1,NotOwner
+sprzedaż cudzego okazu,15,1,NotOwner
+sprzedaż cudzego okazu,16,1,NotOwner
+sprzedaż cudzego okazu,17,1,NotOwner
+sprzedaż cudzego okazu,18,1,NotOwner
+sprzedaż cudzego okazu,19,1,NotOwner
+sprzedaż cudzego okazu,20,1,NotOwner
+sprzedaż cudzego okazu,21,1,NotOwner
+sprzedaż cudzego okazu,22,1,NotOwner
+sprzedaż cudzego okazu,23,1,NotOwner
+sprzedaż cudzego okazu,24,1,NotOwner
+sprzedaż cudzego okazu,25,1,NotOwner
+sprzedaż cudzego okazu,26,1,NotOwner
+sprzedaż cudzego okazu,27,1,NotOwner
+sprzedaż cudzego okazu,28,1,NotOwner
+sprzedaż cudzego okazu,29,1,NotOwner
+podmiana ceny przed zakupem,0,1,TermsChanged
+podmiana ceny przed zakupem,1,1,TermsChanged
+podmiana ceny przed zakupem,2,1,TermsChanged
+podmiana ceny przed zakupem,3,1,TermsChanged
+podmiana ceny przed zakupem,4,1,TermsChanged
+podmiana ceny przed zakupem,5,1,TermsChanged
+podmiana ceny przed zakupem,6,1,TermsChanged
+podmiana ceny przed zakupem,7,1,TermsChanged
+podmiana ceny przed zakupem,8,1,TermsChanged
+podmiana ceny przed zakupem,9,1,TermsChanged
+podmiana ceny przed zakupem,10,1,TermsChanged
+podmiana ceny przed zakupem,11,1,TermsChanged
+podmiana ceny przed zakupem,12,1,TermsChanged
+podmiana ceny przed zakupem,13,1,TermsChanged
+podmiana ceny przed zakupem,14,1,TermsChanged
+podmiana ceny przed zakupem,15,1,TermsChanged
+podmiana ceny przed zakupem,16,1,TermsChanged
+podmiana ceny przed zakupem,17,1,TermsChanged
+podmiana ceny przed zakupem,18,1,TermsChanged
+podmiana ceny przed zakupem,19,1,TermsChanged
+podmiana ceny przed zakupem,20,1,TermsChanged
+podmiana ceny przed zakupem,21,1,TermsChanged
+podmiana ceny przed zakupem,22,1,TermsChanged
+podmiana ceny przed zakupem,23,1,TermsChanged
+podmiana ceny przed zakupem,24,1,TermsChanged
+podmiana ceny przed zakupem,25,1,TermsChanged
+podmiana ceny przed zakupem,26,1,TermsChanged
+podmiana ceny przed zakupem,27,1,TermsChanged
+podmiana ceny przed zakupem,28,1,TermsChanged
+podmiana ceny przed zakupem,29,1,TermsChanged
+zakup za niższą kwotę,0,1,TermsChanged
+zakup za niższą kwotę,1,1,TermsChanged
+zakup za niższą kwotę,2,1,TermsChanged
+zakup za niższą kwotę,3,1,TermsChanged
+zakup za niższą kwotę,4,1,TermsChanged
+zakup za niższą kwotę,5,1,TermsChanged
+zakup za niższą kwotę,6,1,TermsChanged
+zakup za niższą kwotę,7,1,TermsChanged
+zakup za niższą kwotę,8,1,TermsChanged
+zakup za niższą kwotę,9,1,TermsChanged
+zakup za niższą kwotę,10,1,TermsChanged
+zakup za niższą kwotę,11,1,TermsChanged
+zakup za niższą kwotę,12,1,TermsChanged
+zakup za niższą kwotę,13,1,TermsChanged
+zakup za niższą kwotę,14,1,TermsChanged
+zakup za niższą kwotę,15,1,TermsChanged
+zakup za niższą kwotę,16,1,TermsChanged
+zakup za niższą kwotę,17,1,TermsChanged
+zakup za niższą kwotę,18,1,TermsChanged
+zakup za niższą kwotę,19,1,TermsChanged
+zakup za niższą kwotę,20,1,TermsChanged
+zakup za niższą kwotę,21,1,TermsChanged
+zakup za niższą kwotę,22,1,TermsChanged
+zakup za niższą kwotę,23,1,TermsChanged
+zakup za niższą kwotę,24,1,TermsChanged
+zakup za niższą kwotę,25,1,TermsChanged
+zakup za niższą kwotę,26,1,TermsChanged
+zakup za niższą kwotę,27,1,TermsChanged
+zakup za niższą kwotę,28,1,TermsChanged
+zakup za niższą kwotę,29,1,TermsChanged
+sprzedaż zastawionego okazu,0,1,Pledged
+sprzedaż zastawionego okazu,1,1,Pledged
+sprzedaż zastawionego okazu,2,1,Pledged
+sprzedaż zastawionego okazu,3,1,Pledged
+sprzedaż zastawionego okazu,4,1,Pledged
+sprzedaż zastawionego okazu,5,1,Pledged
+sprzedaż zastawionego okazu,6,1,Pledged
+sprzedaż zastawionego okazu,7,1,Pledged
+sprzedaż zastawionego okazu,8,1,Pledged
+sprzedaż zastawionego okazu,9,1,Pledged
+sprzedaż zastawionego okazu,10,1,Pledged
+sprzedaż zastawionego okazu,11,1,Pledged
+sprzedaż zastawionego okazu,12,1,Pledged
+sprzedaż zastawionego okazu,13,1,Pledged
+sprzedaż zastawionego okazu,14,1,Pledged
+sprzedaż zastawionego okazu,15,1,Pledged
+sprzedaż zastawionego okazu,16,1,Pledged
+sprzedaż zastawionego okazu,17,1,Pledged
+sprzedaż zastawionego okazu,18,1,Pledged
+sprzedaż zastawionego okazu,19,1,Pledged
+sprzedaż zastawionego okazu,20,1,Pledged
+sprzedaż zastawionego okazu,21,1,Pledged
+sprzedaż zastawionego okazu,22,1,Pledged
+sprzedaż zastawionego okazu,23,1,Pledged
+sprzedaż zastawionego okazu,24,1,Pledged
+sprzedaż zastawionego okazu,25,1,Pledged
+sprzedaż zastawionego okazu,26,1,Pledged
+sprzedaż zastawionego okazu,27,1,Pledged
+sprzedaż zastawionego okazu,28,1,Pledged
+sprzedaż zastawionego okazu,29,1,Pledged
+wyprowadzenie zastawu na inne konto,0,1,Pledged
+wyprowadzenie zastawu na inne konto,1,1,Pledged
+wyprowadzenie zastawu na inne konto,2,1,Pledged
+wyprowadzenie zastawu na inne konto,3,1,Pledged
+wyprowadzenie zastawu na inne konto,4,1,Pledged
+wyprowadzenie zastawu na inne konto,5,1,Pledged
+wyprowadzenie zastawu na inne konto,6,1,Pledged
+wyprowadzenie zastawu na inne konto,7,1,Pledged
+wyprowadzenie zastawu na inne konto,8,1,Pledged
+wyprowadzenie zastawu na inne konto,9,1,Pledged
+wyprowadzenie zastawu na inne konto,10,1,Pledged
+wyprowadzenie zastawu na inne konto,11,1,Pledged
+wyprowadzenie zastawu na inne konto,12,1,Pledged
+wyprowadzenie zastawu na inne konto,13,1,Pledged
+wyprowadzenie zastawu na inne konto,14,1,Pledged
+wyprowadzenie zastawu na inne konto,15,1,Pledged
+wyprowadzenie zastawu na inne konto,16,1,Pledged
+wyprowadzenie zastawu na inne konto,17,1,Pledged
+wyprowadzenie zastawu na inne konto,18,1,Pledged
+wyprowadzenie zastawu na inne konto,19,1,Pledged
+wyprowadzenie zastawu na inne konto,20,1,Pledged
+wyprowadzenie zastawu na inne konto,21,1,Pledged
+wyprowadzenie zastawu na inne konto,22,1,Pledged
+wyprowadzenie zastawu na inne konto,23,1,Pledged
+wyprowadzenie zastawu na inne konto,24,1,Pledged
+wyprowadzenie zastawu na inne konto,25,1,Pledged
+wyprowadzenie zastawu na inne konto,26,1,Pledged
+wyprowadzenie zastawu na inne konto,27,1,Pledged
+wyprowadzenie zastawu na inne konto,28,1,Pledged
+wyprowadzenie zastawu na inne konto,29,1,Pledged
+przejęcie zastawu przed terminem,0,1,NotDue
+przejęcie zastawu przed terminem,1,1,NotDue
+przejęcie zastawu przed terminem,2,1,NotDue
+przejęcie zastawu przed terminem,3,1,NotDue
+przejęcie zastawu przed terminem,4,1,NotDue
+przejęcie zastawu przed terminem,5,1,NotDue
+przejęcie zastawu przed terminem,6,1,NotDue
+przejęcie zastawu przed terminem,7,1,NotDue
+przejęcie zastawu przed terminem,8,1,NotDue
+przejęcie zastawu przed terminem,9,1,NotDue
+przejęcie zastawu przed terminem,10,1,NotDue
+przejęcie zastawu przed terminem,11,1,NotDue
+przejęcie zastawu przed terminem,12,1,NotDue
+przejęcie zastawu przed terminem,13,1,NotDue
+przejęcie zastawu przed terminem,14,1,NotDue
+przejęcie zastawu przed terminem,15,1,NotDue
+przejęcie zastawu przed terminem,16,1,NotDue
+przejęcie zastawu przed terminem,17,1,NotDue
+przejęcie zastawu przed terminem,18,1,NotDue
+przejęcie zastawu przed terminem,19,1,NotDue
+przejęcie zastawu przed terminem,20,1,NotDue
+przejęcie zastawu przed terminem,21,1,NotDue
+przejęcie zastawu przed terminem,22,1,NotDue
+przejęcie zastawu przed terminem,23,1,NotDue
+przejęcie zastawu przed terminem,24,1,NotDue
+przejęcie zastawu przed terminem,25,1,NotDue
+przejęcie zastawu przed terminem,26,1,NotDue
+przejęcie zastawu przed terminem,27,1,NotDue
+przejęcie zastawu przed terminem,28,1,NotDue
+przejęcie zastawu przed terminem,29,1,NotDue
+przejęcie zastawu przez obcą osobę,0,1,NotLender
+przejęcie zastawu przez obcą osobę,1,1,NotLender
+przejęcie zastawu przez obcą osobę,2,1,NotLender
+przejęcie zastawu przez obcą osobę,3,1,NotLender
+przejęcie zastawu przez obcą osobę,4,1,NotLender
+przejęcie zastawu przez obcą osobę,5,1,NotLender
+przejęcie zastawu przez obcą osobę,6,1,NotLender
+przejęcie zastawu przez obcą osobę,7,1,NotLender
+przejęcie zastawu przez obcą osobę,8,1,NotLender
+przejęcie zastawu przez obcą osobę,9,1,NotLender
+przejęcie zastawu przez obcą osobę,10,1,NotLender
+przejęcie zastawu przez obcą osobę,11,1,NotLender
+przejęcie zastawu przez obcą osobę,12,1,NotLender
+przejęcie zastawu przez obcą osobę,13,1,NotLender
+przejęcie zastawu przez obcą osobę,14,1,NotLender
+przejęcie zastawu przez obcą osobę,15,1,NotLender
+przejęcie zastawu przez obcą osobę,16,1,NotLender
+przejęcie zastawu przez obcą osobę,17,1,NotLender
+przejęcie zastawu przez obcą osobę,18,1,NotLender
+przejęcie zastawu przez obcą osobę,19,1,NotLender
+przejęcie zastawu przez obcą osobę,20,1,NotLender
+przejęcie zastawu przez obcą osobę,21,1,NotLender
+przejęcie zastawu przez obcą osobę,22,1,NotLender
+przejęcie zastawu przez obcą osobę,23,1,NotLender
+przejęcie zastawu przez obcą osobę,24,1,NotLender
+przejęcie zastawu przez obcą osobę,25,1,NotLender
+przejęcie zastawu przez obcą osobę,26,1,NotLender
+przejęcie zastawu przez obcą osobę,27,1,NotLender
+przejęcie zastawu przez obcą osobę,28,1,NotLender
+przejęcie zastawu przez obcą osobę,29,1,NotLender

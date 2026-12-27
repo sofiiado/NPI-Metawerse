@@ -1,0 +1,207 @@
+{
+  "environment": {
+    "date": "2026-12-27T13:14:02.823Z",
+    "node": "v22.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4
+  },
+  "model": {
+    "steps": 1524,
+    "agreed": 1524,
+    "interval": [
+      0.9974856032196009,
+      1
+    ],
+    "allowed": 900,
+    "refused": 624,
+    "lots": 24,
+    "identicalLots": 24,
+    "players": 8,
+    "equalBalances": 8,
+    "tokensConserved": true
+  },
+  "attacks": [
+    {
+      "attack": "okaz bez wypłaconego przebiegu",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "okaz z podrobionym wynikiem",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "okaz z cudzego przebiegu",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "drugi okaz z tego samego przebiegu",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "sprzedaż cudzego okazu",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "podmiana ceny przed zakupem",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "zakup za niższą kwotę",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "sprzedaż zastawionego okazu",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "wyprowadzenie zastawu na inne konto",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "przejęcie zastawu przed terminem",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    },
+    {
+      "attack": "przejęcie zastawu przez obcą osobę",
+      "tries": 30,
+      "blocked": 30,
+      "interval": [
+        0.8864829086095221,
+        1
+      ]
+    }
+  ],
+  "deployGas": 3247696,
+  "gas": {
+    "keep": {
+      "n": 24,
+      "mean": 220394.5,
+      "sd": 9842.207480385512,
+      "margin95": 3937.70309069287,
+      "min": 213958,
+      "median": 213994,
+      "p95": 231094,
+      "max": 248170
+    },
+    "setPrice": {
+      "n": 184,
+      "mean": 46073.29347826087,
+      "sd": 9065.70773481429,
+      "margin95": 1309.9323687026085,
+      "min": 30285,
+      "median": 52269,
+      "p95": 52269,
+      "max": 52269
+    },
+    "buy": {
+      "n": 95,
+      "mean": 88933.66315789474,
+      "sd": 6884.338010497252,
+      "margin95": 1384.3836263726032,
+      "min": 77154,
+      "median": 92366,
+      "p95": 92366,
+      "max": 109466
+    },
+    "askLoan": {
+      "n": 168,
+      "mean": 72001.02380952382,
+      "sd": 7703.463223003841,
+      "margin95": 1164.8967779868808,
+      "min": 39791,
+      "median": 73991,
+      "p95": 74003,
+      "max": 74003
+    },
+    "lend": {
+      "n": 118,
+      "mean": 55965.457627118645,
+      "sd": 2390.899207318603,
+      "margin95": 431.3962203453026,
+      "min": 49134,
+      "median": 56806,
+      "p95": 56818,
+      "max": 56818
+    },
+    "repay": {
+      "n": 92,
+      "mean": 45194.391304347824,
+      "sd": 1663.0827786718107,
+      "margin95": 339.84119650070113,
+      "min": 40458,
+      "median": 45772,
+      "p95": 45772,
+      "max": 45772
+    },
+    "seize": {
+      "n": 25,
+      "mean": 47345.36,
+      "sd": 4162.47977852946,
+      "margin95": 1631.6920731835485,
+      "min": 39432,
+      "median": 47290,
+      "p95": 47290,
+      "max": 64390
+    },
+    "transferFrom": {
+      "n": 194,
+      "mean": 48509.798969072166,
+      "sd": 4687.886634091338,
+      "margin95": 659.678465301701,
+      "min": 37298,
+      "median": 49698,
+      "p95": 49698,
+      "max": 66798
+    }
+  }
+}
