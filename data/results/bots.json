@@ -1,8 +1,8 @@
 {
   "environment": {
-    "date": "2026-12-25T14:29:21.058Z",
+    "date": "2026-12-27T07:17:26.038Z",
     "node": "v22.24.0",
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
     "cores": 4
   },
   "summary": [
@@ -94,8 +94,8 @@
       "profile": "zaszumiony",
       "version": "V2",
       "runs": 60,
-      "bot": 59,
-      "review": 1,
+      "bot": 58,
+      "review": 2,
       "stopped": 60,
       "rate": 1,
       "low": 0.9398260695220669,
