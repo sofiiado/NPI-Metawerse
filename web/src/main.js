@@ -5,6 +5,7 @@ import { Stage } from './stage.js';
 import { createAudio } from './audio.js';
 import { connect, encodeRun } from './backend.js';
 import { createWallet, explain } from './wallet.js';
+import { createHand } from './hand.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
@@ -40,6 +41,7 @@ let recorder = null;
 let checkpoints = [];
 let phase = 'loading';
 let pending = [0, 0];
+const hand = createHand(() => UNITS_PER_PIXEL * Number($('sensitivity').value));
 let mining = false;
 let latch = 0;
 let accumulator = 0;
@@ -80,13 +82,10 @@ async function useWallet(action) {
   $('start').textContent = startLabel();
 }
 
-function turnBy(px, py) {
-  const k = UNITS_PER_PIXEL * Number($('sensitivity').value);
-  pending[0] -= px * k;
-  pending[1] -= py * k;
-}
-
-function tick() {
+function tick(until = Infinity) {
+  const moved = hand.take(until);
+  pending[0] += moved[0];
+  pending[1] += moved[1];
   let keys = latch;
   latch = 0;
   for (const code of held) keys |= BINDINGS[code] ?? 0;
@@ -163,7 +162,7 @@ function loop(now) {
     accumulator += dt;
     while (accumulator >= 1 / TICK_RATE && phase === 'playing') {
       accumulator -= 1 / TICK_RATE;
-      tick();
+      tick(now - accumulator * 1000);
     }
     updateHud();
   } else if (phase === 'menu') {
@@ -172,7 +171,8 @@ function loop(now) {
   const active = phase === 'playing' && mining;
   audio.drill(active, sim.state.aim.kind, sim.state.aim.onCore);
   audio.update(now / 1000);
-  stage.frame(dt, playing ? accumulator * TICK_RATE : 1, active, playing ? pending : [0, 0]);
+  const ahead = playing ? hand.waiting() : [0, 0];
+  stage.frame(dt, playing ? accumulator * TICK_RATE : 1, active, playing ? [pending[0] + ahead[0], pending[1] + ahead[1]] : ahead);
 }
 
 function prepare(seed) {
@@ -181,6 +181,7 @@ function prepare(seed) {
   checkpoints = [];
   frames = [];
   pending = [0, 0];
+  hand.clear();
   accumulator = 0;
   stage.load(sim);
 }
@@ -231,6 +232,7 @@ function pause() {
 function resume() {
   phase = 'playing';
   pending = [0, 0];
+  hand.clear();
   show('pause', false);
   capture();
 }
@@ -351,9 +353,10 @@ $('save').addEventListener('click', async () => {
   setTimeout(() => { $('save').textContent = 'Kopiuj zapis do badań'; }, 2500);
 });
 
-document.addEventListener('mousemove', (e) => {
+const MOVE = 'getCoalescedEvents' in (window.PointerEvent?.prototype ?? {}) ? 'pointermove' : 'mousemove';
+document.addEventListener(MOVE, (e) => {
   if (phase !== 'playing') return;
-  if (document.pointerLockElement === canvas || dragging) turnBy(e.movementX, e.movementY);
+  if (document.pointerLockElement === canvas || dragging) hand.push(e);
 });
 canvas.addEventListener('mousedown', (e) => {
   if (phase !== 'playing') return;
