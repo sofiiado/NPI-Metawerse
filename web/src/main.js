@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import { createSimulation, KEY, RUN_TICKS, TICK_RATE, CHECKPOINT_TICKS, PULSE_COOLDOWN } from '../../sim/simulation.js';
-import { createRecorder } from '../../sim/recording.js';
+import { createRecorder, decodeRecording } from '../../sim/recording.js';
 import { Stage } from './stage.js';
 import { createAudio } from './audio.js';
 import { connect, encodeRun } from './backend.js';
 import { createWallet, explain } from './wallet.js';
 import { createHand } from './hand.js';
 import { createHallVisit } from './hall.js';
+import { createMarketView, titleOf } from './market.js';
+import { createHeadset, headsetReady } from './headset.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');
@@ -52,6 +54,10 @@ let dragging = false;
 let frames = [];
 let hall = null;
 let talking = false;
+let market = null;
+let headset = null;
+let origin = 'menu';
+let tape = null;
 
 const show = (id, visible) => { $(id).hidden = !visible; };
 const short = (address) => `${address.slice(0, 6)}…${address.slice(-4)}`;
@@ -112,6 +118,12 @@ function tick(until = Infinity) {
 function wander(until) {
   let keys = latch;
   latch = 0;
+  if (headset?.active) {
+    const step = headset.steer(sim.player);
+    stage.remember();
+    hall.step(step.turn, -sim.player.pitch, step.keys);
+    return;
+  }
   for (const code of held) keys |= BINDINGS[code] ?? 0;
   const moved = hand.take(until);
   pending[0] += moved[0];
@@ -123,6 +135,29 @@ function wander(until) {
   pending[1] -= tilt;
   stage.remember();
   hall.step(turn, tilt, keys);
+}
+
+function rewind() {
+  const i = sim.state.tick;
+  if (i >= tape.log.ticks) {
+    finishReplay();
+    return;
+  }
+  stage.remember();
+  const events = sim.step(tape.log.turn[i], tape.log.tilt[i], tape.log.keys[i]);
+  tape.mining = Boolean(tape.log.keys[i] & KEY.MINE);
+  if (events.length) {
+    stage.handle(events);
+    react(events);
+  }
+}
+
+function finishReplay() {
+  tape.done = true;
+  tape.mining = false;
+  $('replay-info').textContent = sim.state.score === tape.entry.score
+    ? `Koniec. Odtworzony wynik ${sim.state.score.toLocaleString('pl')} zgadza się z zapisanym w łańcuchu.`
+    : `Odtworzony wynik ${sim.state.score.toLocaleString('pl')} różni się od zapisanego w łańcuchu: ${tape.entry.score.toLocaleString('pl')}.`;
 }
 
 function react(events) {
@@ -158,7 +193,7 @@ function updateHud() {
   if (second < 7) hint = 'Podejdź do kryształu i przytrzymaj lewy przycisk myszy';
   else if (second < 14) hint = 'Celuj w jasny rdzeń. Po każdym pęknięciu zmienia miejsce';
   else if (second < 20) hint = 'Q wysyła impuls, który odsłania złoża ukryte w skale';
-  $('hint').textContent = hint;
+  $('hint').textContent = phase === 'replay' ? '' : hint;
 }
 
 function idle(now) {
@@ -170,7 +205,6 @@ function idle(now) {
 }
 
 function loop(now) {
-  requestAnimationFrame(loop);
   const dt = Math.min(0.1, (now - last) / 1000 || 0);
   const lastFrame = last;
   last = now;
@@ -190,15 +224,22 @@ function loop(now) {
       accumulator -= 1 / TICK_RATE;
       wander(now - accumulator * 1000);
     }
+  } else if (phase === 'replay') {
+    accumulator = tape.done ? 0 : Math.min(accumulator + dt * tape.speed, 32 / TICK_RATE);
+    while (accumulator >= 1 / TICK_RATE && !tape.done) {
+      accumulator -= 1 / TICK_RATE;
+      rewind();
+    }
+    updateHud();
   } else if (phase === 'menu') {
     idle(now);
   }
-  const active = phase === 'playing' && mining;
+  const active = phase === 'replay' ? tape.mining : phase === 'playing' && mining;
   audio.drill(active, sim.state.aim.kind, sim.state.aim.onCore);
   audio.update(now / 1000);
   const walking = playing || phase === 'hall';
   const ahead = walking ? hand.waiting() : [0, 0];
-  stage.frame(dt, walking ? accumulator * TICK_RATE : 1, active, walking ? [pending[0] + ahead[0], pending[1] + ahead[1]] : ahead);
+  stage.frame(dt, walking || phase === 'replay' ? Math.min(1, accumulator * TICK_RATE) : 1, active, walking ? [pending[0] + ahead[0], pending[1] + ahead[1]] : ahead);
   if (hall && phase.startsWith('hall')) hall.frame(dt);
 }
 
@@ -282,11 +323,67 @@ function visit() {
   show('hall-hud', true);
 }
 
-function rest(panel = 'hall-menu') {
+function openMarket(from, options) {
+  origin = from;
+  for (const id of ['menu', 'result']) show(id, false);
+  show('market', true);
+  market.open(options);
+}
+
+function closeMarket() {
+  market.close();
+  show('market', false);
+  if (origin === 'hall') backToHall();
+  else show(origin, true);
+}
+
+function startReplay(entry, bytes) {
+  const log = decodeRecording(bytes, RUN_TICKS);
+  if (origin === 'hall') hall.leave();
+  origin = 'menu';
+  market.close();
+  show('market', false);
+  prepare(entry.seed);
+  tape = { entry, log, speed: 1, done: false, mining: false };
+  phase = 'replay';
+  stage.armed = true;
+  $('hud').className = 'replaying';
+  $('replay-title').textContent = titleOf(entry);
+  $('replay-info').textContent = 'Zapis pobrany i zgodny ze skrótem w łańcuchu. Gra odtwarza go krok po kroku.';
+  $('replay-speed').textContent = 'Tempo ×1';
+  show('hud', true);
+  show('replay', true);
+}
+
+function endReplay() {
+  if (phase !== 'replay') return;
+  const { id } = tape.entry;
+  tape = null;
+  stage.armed = false;
+  $('hud').className = '';
+  show('hud', false);
+  show('replay', false);
+  prepare(20261225);
+  phase = 'menu';
+  openMarket('menu', { id });
+}
+
+async function wearHeadset() {
+  try {
+    await headset.begin();
+    phase = 'hall';
+    show('hall-menu', false);
+  } catch (error) {
+    $('hall-vr').textContent = `Gogle nie odpowiadają: ${error.message}`;
+  }
+}
+
+function rest(panel = 'hall-menu', exhibit = null) {
   phase = 'hall-rest';
   held.clear();
   closeTalk();
-  show(panel, true);
+  if (panel === 'market') openMarket('hall', exhibit ? { id: exhibit.id, tab: BigInt(exhibit.price) > 0n ? 'sale' : 'loans' } : null);
+  else show(panel, true);
   show('hud', false);
   show('hall-hud', false);
   document.exitPointerLock?.();
@@ -360,6 +457,7 @@ async function complete() {
   show('claim', false);
   show('watch', false);
   show('visit-after', false);
+  show('keep', false);
   show('save', false);
   const ticks = sim.state.tick;
   const claim = { score: sim.state.score, digest: sim.digest(), checkpoints };
@@ -421,6 +519,7 @@ $('claim').addEventListener('click', async () => {
     show('watch', wallet.state.address === session.voucher.player);
     show('claim', false);
     show('visit-after', true);
+    show('keep', Boolean(market));
     step(`Tokeny wypłacone, transakcja ${hash.slice(0, 10)}…`, 'done');
   } catch (error) {
     $('claim').disabled = false;
@@ -474,6 +573,7 @@ window.addEventListener('keydown', (e) => {
       return;
     }
     if (e.code === 'Escape' || e.code === 'KeyP') rest();
+    else if (e.code === 'KeyT' && market) rest('market');
     else if (e.code === 'Enter') {
       e.preventDefault();
       openTalk();
@@ -486,6 +586,8 @@ window.addEventListener('keydown', (e) => {
     }
     return;
   }
+  if (e.code === 'Escape' && phase === 'replay') endReplay();
+  else if (e.code === 'Escape' && !$('market').hidden) closeMarket();
   if (phase !== 'playing') return;
   if (e.code === 'Escape' || e.code === 'KeyP') {
     document.exitPointerLock?.();
@@ -504,7 +606,7 @@ window.addEventListener('blur', () => {
 });
 document.addEventListener('pointerlockchange', () => {
   if (!document.pointerLockElement && phase === 'playing') pause();
-  if (!document.pointerLockElement && phase === 'hall') rest();
+  if (!document.pointerLockElement && phase === 'hall' && !headset.active) rest();
 });
 
 for (const panel of document.querySelectorAll('.panel')) {
@@ -516,6 +618,19 @@ for (const panel of document.querySelectorAll('.panel')) {
 
 $('visit').addEventListener('click', visit);
 $('visit-after').addEventListener('click', visit);
+$('trade').addEventListener('click', () => openMarket('menu'));
+$('keep').addEventListener('click', () => openMarket('result', { tab: 'mine' }));
+$('hall-trade').addEventListener('click', () => {
+  show('hall-menu', false);
+  openMarket('hall');
+});
+$('hall-vr').addEventListener('click', wearHeadset);
+$('market-close').addEventListener('click', closeMarket);
+$('replay-end').addEventListener('click', endReplay);
+$('replay-speed').addEventListener('click', () => {
+  tape.speed = tape.speed >= 8 ? 1 : tape.speed * 2;
+  $('replay-speed').textContent = `Tempo ×${tape.speed}`;
+});
 $('hall-back').addEventListener('click', backToHall);
 $('hall-exit').addEventListener('click', leaveHall);
 $('plant-cancel').addEventListener('click', backToHall);
@@ -537,7 +652,14 @@ $('sound').addEventListener('change', (e) => audio.mute(!e.target.checked));
 backend = await connect();
 if (backend.online) {
   wallet = await createWallet(backend.info, showWallet);
-  hall = createHallVisit({ stage, backend, wallet, release: rest, onLeave: backToHall });
+  if (backend.info.market) {
+    market = createMarketView({ backend, wallet, onReplay: startReplay, onChange: (entries) => hall.exhibit(entries) });
+    show('trade', true);
+    show('hall-trade', true);
+  }
+  hall = createHallVisit({ stage, backend, wallet, market, release: rest, onLeave: backToHall });
+  headset = createHeadset({ stage, onTrigger: () => hall.wave(), onEnd: () => phase === 'hall' && rest() });
+  headsetReady().then((ready) => show('hall-vr', ready));
   show('visit', true);
 }
 $('mode').textContent = backend.online
@@ -547,8 +669,8 @@ prepare(20261225);
 phase = 'menu';
 $('start').disabled = false;
 $('start').textContent = startLabel();
-requestAnimationFrame(loop);
+stage.renderer.setAnimationLoop(loop);
 
 if (new URLSearchParams(location.search).has('test')) {
-  window.glebia = { THREE, stage, visit, get sim() { return sim; }, set phase(v) { phase = v; }, prepare, tick };
+  window.glebia = { THREE, stage, visit, get hall() { return hall; }, get market() { return market; }, get headset() { return headset; }, get sim() { return sim; }, set phase(v) { phase = v; }, prepare, tick };
 }

@@ -44,6 +44,8 @@ export class Stage {
     this.renderer.toneMappingExposure = 0.95;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.autoUpdate = false;
+    this.rig = new THREE.Group();
+    this.gaze = { eye: new THREE.Vector3(), forward: new THREE.Vector3() };
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.05, 70);
     this.camera.rotation.order = 'YXZ';
     this.rockTexture = createRockTexture();
@@ -72,7 +74,8 @@ export class Stage {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x05161b);
     this.scene.fog = new THREE.FogExp2(0x061a20, 0.034);
-    this.scene.add(this.camera);
+    this.rig.add(this.camera);
+    this.scene.add(this.rig);
 
     const target = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
     this.probe = new THREE.CubeCamera(0.2, 60, target);
@@ -157,7 +160,37 @@ export class Stage {
     this.resize();
   }
 
+  get immersed() {
+    return this.renderer.xr.isPresenting;
+  }
+
+  async immerse(session) {
+    this.renderer.xr.enabled = true;
+    this.renderer.xr.setReferenceSpaceType('local-floor');
+    this.rig.rotation.y = this.camera.rotation.y;
+    this.heading = this.rig.rotation.y;
+    await this.renderer.xr.setSession(session);
+  }
+
+  surface() {
+    this.renderer.xr.enabled = false;
+    this.rig.position.set(0, 0, 0);
+    this.rig.rotation.set(0, 0, 0);
+    this.camera.scale.set(1, 1, 1);
+    this.camera.fov = FOV;
+    this.resize();
+  }
+
+  sight() {
+    const source = this.immersed ? this.renderer.xr.getCamera() : this.camera;
+    const m = source.matrixWorld.elements;
+    this.gaze.eye.set(m[12], m[13], m[14]);
+    this.gaze.forward.set(-m[8], -m[9], -m[10]).normalize();
+    return this.gaze;
+  }
+
   adapt(dt) {
+    if (this.immersed) return;
     this.pace += (dt * 1000 - this.pace) * 0.04;
     this.checked += dt;
     if (this.checked < 2.5) return;
@@ -169,6 +202,7 @@ export class Stage {
   }
 
   resize() {
+    if (this.immersed) return;
     const w = window.innerWidth;
     const h = window.innerHeight;
     const ratio = Math.min(window.devicePixelRatio * (this.settings.ratio < 1 ? this.settings.ratio : 1), this.settings.ratio) * this.scale;
@@ -229,6 +263,13 @@ export class Stage {
     const speed = Math.hypot(p.vx, p.vz);
     if (p.grounded) this.walk += speed * dt * 1.9;
     const bob = p.grounded ? Math.sin(this.walk * 2) * 0.022 * Math.min(1, speed / 4) : 0;
+    if (this.immersed) {
+      this.rig.position.set(x, y, z);
+      this.rig.rotation.y = this.heading;
+      this.ambience(dt, t, this.sight().eye);
+      this.renderer.render(this.scene, this.camera);
+      return;
+    }
     this.camera.position.set(x, y + EYE_HEIGHT + bob, z);
     const yaw = ((p.yaw + extra[0]) / 65536) * Math.PI * 2;
     const pitch = ((p.pitch + extra[1]) / 65536) * Math.PI * 2;
@@ -264,15 +305,18 @@ export class Stage {
     if (active && aim.kind !== 'none' && Math.random() < dt * 60) {
       this.effects.spark(hit.addScaledVector(forward, -0.05), forward.clone().negate(), color, aim.onCore ? 4 : 2, 2.6, 0.06);
     }
-    this.lamp.intensity = 11 + Math.sin(t * 9) * 0.25 + Math.sin(t * 23) * 0.18;
-
-    this.effects.update(dt, t, this.camera.position);
-    this.rockUniforms.uTime.value = t;
-    this.lake.uniforms.uTime.value = t;
-    this.lake.uniforms.uLamp.value.copy(this.camera.position);
-    this.shaft.uniforms.uTime.value = t;
-    this.mushrooms.uniforms.uTime.value = t;
+    this.ambience(dt, t, this.camera.position);
     this.grade.uniforms.uTime.value = t % 10;
     this.composer.render(dt);
+  }
+
+  ambience(dt, t, eye) {
+    this.lamp.intensity = 11 + Math.sin(t * 9) * 0.25 + Math.sin(t * 23) * 0.18;
+    this.effects.update(dt, t, eye);
+    this.rockUniforms.uTime.value = t;
+    this.lake.uniforms.uTime.value = t;
+    this.lake.uniforms.uLamp.value.copy(eye);
+    this.shaft.uniforms.uTime.value = t;
+    this.mushrooms.uniforms.uTime.value = t;
   }
 }

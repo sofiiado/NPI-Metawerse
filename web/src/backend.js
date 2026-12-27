@@ -37,6 +37,10 @@ const remote = (info) => ({
       }
     }
   },
+  market: () => post('/api/market', {}),
+  refreshMarket: () => post('/api/market/refresh', {}),
+  finds: async (player) => (await post('/api/market/finds', { player })).finds,
+  keep: (runId) => post('/api/market/keep', { runId }),
   live: () => new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/hall/live`)
 });
 

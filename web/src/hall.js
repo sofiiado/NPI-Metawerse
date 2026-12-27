@@ -1,21 +1,24 @@
-import * as THREE from 'three';
 import { KEY } from '../../sim/simulation.js';
 import { createHall } from '../../hall/layout.js';
 import { entryText } from '../../hall/entry.js';
 import { encodePlant, SINK, SIZES, SLOTS, TINTS } from '../../hall/offer.js';
 import { Garden } from './garden.js';
+import { Stands } from './stands.js';
 import { Guests, nameOf } from './guests.js';
+import { titleOf } from './market.js';
 import { explain } from './wallet.js';
 
 const $ = (id) => document.getElementById(id);
 const SEND_EVERY = 1000 / 12;
 const whole = (amount) => Number(amount / 10n ** 18n);
 
-export function createHallVisit({ stage, backend, wallet, onLeave, release }) {
+export function createHallVisit({ stage, backend, wallet, onLeave, release, market }) {
   let socket = null;
   let hall = null;
   let garden = null;
   let guests = null;
+  let stands = null;
+  let exhibit = null;
   let world = { plants: [], burned: 0 };
   let me = null;
   let aimed = -1;
@@ -73,6 +76,8 @@ export function createHallVisit({ stage, backend, wallet, onLeave, release }) {
       for (const [id, ...at] of message.moved) if (id !== me) guests.move(id, at);
     } else if (message.type === 'world') {
       show(message.world);
+    } else if (message.type === 'market') {
+      market?.reload();
     } else if (message.type === 'wave') {
       guests.wave(message.id, time);
     } else if (message.type === 'say') {
@@ -127,6 +132,10 @@ export function createHallVisit({ stage, backend, wallet, onLeave, release }) {
 
   let bed = -1;
   async function offer() {
+    if (exhibit) {
+      release('market', exhibit);
+      return;
+    }
     if (aimed < 0 || garden.grown.has(aimed)) return;
     bed = aimed;
     balance = null;
@@ -171,13 +180,18 @@ export function createHallVisit({ stage, backend, wallet, onLeave, release }) {
       stage.load(hall.sim);
       garden = new Garden(hall.slots, stage.probe.renderTarget.texture);
       guests = new Guests();
-      stage.scene.add(garden.group, guests.group);
+      stands = new Stands(hall.stands, stage.probe.renderTarget.texture);
+      stage.scene.add(garden.group, guests.group, stands.group);
       $('talk').replaceChildren();
       open = true;
       last = '';
       time = 0;
       show({ plants: [], burned: 0 });
       link();
+      market?.reload();
+    },
+    exhibit(entries) {
+      if (open) stands.show(entries);
     },
     leave() {
       open = false;
@@ -193,15 +207,20 @@ export function createHallVisit({ stage, backend, wallet, onLeave, release }) {
     say: (text) => send({ type: 'say', text }),
     frame(dt) {
       time += dt;
-      const camera = stage.camera;
-      aimed = garden.look(camera.position, new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion));
+      const { eye, forward } = stage.sight();
+      exhibit = stands.look(eye, forward);
+      aimed = exhibit ? -1 : garden.look(eye, forward);
       garden.update(dt, time, aimed);
+      stands.update(time, exhibit);
       guests.update(time);
       const plant = world.plants.find((p) => p.slot === aimed);
-      $('hint').textContent = plant
-        ? `${SIZES[plant.size].name} ${TINTS[plant.tint].name}, właściciel ${plant.owner.slice(0, 6)}…${plant.owner.slice(-4)}`
-        : aimed >= 0 ? 'E: posadź tu kryształ' : time < 12 ? 'Szukaj świecących kręgów. Tam możesz posadzić kryształ za OKR' : '';
-      $('reticle').className = aimed >= 0 ? 'reach' : '';
+      let hint = '';
+      if (exhibit) hint = `${titleOf(exhibit)}. E: ${BigInt(exhibit.price) > 0n ? 'obejrzyj i kup' : 'zobacz prośbę o pożyczkę'}`;
+      else if (plant) hint = `${SIZES[plant.size].name} ${TINTS[plant.tint].name}, właściciel ${plant.owner.slice(0, 6)}…${plant.owner.slice(-4)}`;
+      else if (aimed >= 0) hint = 'E: posadź tu kryształ';
+      else if (time < 12) hint = 'Na postumentach stoją okazy innych graczy, a w świecących kręgach możesz posadzić kryształ';
+      $('hint').textContent = hint;
+      $('reticle').className = aimed >= 0 || exhibit ? 'reach' : '';
       const now = performance.now();
       if (now - sent < SEND_EVERY) return;
       sent = now;

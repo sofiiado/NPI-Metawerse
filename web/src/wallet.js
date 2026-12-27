@@ -1,3 +1,5 @@
+import { BrowserProvider, Contract, JsonRpcProvider, Wallet, getAddress, hexlify, toUtf8Bytes } from 'ethers';
+
 const SECRET = 'glebia-portfel';
 const CHOICE = 'glebia-metamask';
 const CHAINS = {
@@ -40,7 +42,21 @@ function findProvider(wait = 400) {
   });
 }
 
+const REFUSALS = {
+  NotForSale: 'Ten okaz nie jest już na sprzedaż.',
+  TermsChanged: 'Warunki zmieniły się w ostatniej chwili. Sprawdź je jeszcze raz.',
+  AlreadyKept: 'Okaz z tego przebiegu już istnieje.',
+  NotPaidOut: 'Najpierw odbierz tokeny za ten przebieg.',
+  NotFinder: 'Okaz może odebrać tylko gracz, który go wykopał. Wybierz w MetaMasku tamto konto.',
+  BadSignature: 'Weryfikator nie potwierdził tego przebiegu.',
+  NotOwner: 'Ten okaz należy do kogoś innego.',
+  Pledged: 'Okaz jest zastawiony.',
+  NoLoan: 'Tej pożyczki już nie ma.',
+  NotDue: 'Termin spłaty jeszcze nie minął.'
+};
+
 export function explain(error) {
+  if (REFUSALS[error?.revert?.name]) return REFUSALS[error.revert.name];
   const code = error?.code ?? error?.info?.error?.code;
   if (code === 4001 || code === 'ACTION_REJECTED') return 'Prośba została odrzucona w portfelu.';
   if (code === -32002) return 'Prośba już czeka. Otwórz okno MetaMask.';
@@ -56,7 +72,6 @@ export async function createWallet(info, onChange) {
     Object.assign(state, changes);
     onChange(state);
   };
-  const { getAddress } = await import('ethers');
   const first = (accounts) => (accounts[0] ? getAddress(accounts[0]) : null);
   const readChain = async () => Number(await provider.request({ method: 'eth_chainId' }));
 
@@ -92,13 +107,11 @@ export async function createWallet(info, onChange) {
     },
     switchChain,
     async guest() {
-      const { Wallet } = await import('ethers');
       const secret = memory.get(SECRET) ?? Wallet.createRandom().privateKey;
       memory.set(SECRET, secret);
       return new Wallet(secret).address;
     },
     async claim(voucher, signature) {
-      const { BrowserProvider, Contract } = await import('ethers');
       if (!state.address) await wallet.connect();
       if (await readChain() !== expected) await switchChain();
       const signer = await new BrowserProvider(provider).getSigner(state.address);
@@ -108,27 +121,40 @@ export async function createWallet(info, onChange) {
     },
     async sign(text) {
       if (state.address) {
-        const { hexlify, toUtf8Bytes } = await import('ethers');
         return provider.request({ method: 'personal_sign', params: [hexlify(toUtf8Bytes(text)), state.address] });
       }
-      const { Wallet } = await import('ethers');
       await wallet.guest();
       return new Wallet(memory.get(SECRET)).signMessage(text);
     },
-    async pay(to, amount) {
-      const { BrowserProvider, Contract, JsonRpcProvider, Wallet } = await import('ethers');
-      let signer;
+    async signer() {
       if (state.address) {
         if (await readChain() !== expected) await switchChain();
-        signer = await new BrowserProvider(provider).getSigner(state.address);
-      } else {
-        if (!info.rpc) throw new Error('Do zakupu w tej sieci potrzebny jest MetaMask.');
-        await wallet.guest();
-        signer = new Wallet(memory.get(SECRET), new JsonRpcProvider(info.rpc));
+        return new BrowserProvider(provider).getSigner(state.address);
       }
-      const tx = await new Contract(info.token, ['function transfer(address to, uint256 amount) returns (bool)'], signer).transfer(to, amount);
+      if (!info.rpc) throw new Error('Do zakupu w tej sieci potrzebny jest MetaMask.');
+      await wallet.guest();
+      return new Wallet(memory.get(SECRET), new JsonRpcProvider(info.rpc, undefined, { cacheTimeout: -1 }));
+    },
+    async pay(to, amount) {
+      const tx = await new Contract(info.token, ['function transfer(address to, uint256 amount) returns (bool)'], await wallet.signer()).transfer(to, amount);
       const receipt = await tx.wait();
       return receipt.hash;
+    },
+    async trade(method, args, cost = 0n, note = () => {}) {
+      const signer = await wallet.signer();
+      const market = new Contract(info.market.address, info.market.abi, signer);
+      if (cost > 0n) {
+        const token = new Contract(info.token, ['function balanceOf(address) view returns (uint256)', 'function allowance(address, address) view returns (uint256)', 'function approve(address, uint256) returns (bool)'], signer);
+        const own = await signer.getAddress();
+        if (await token.balanceOf(own) < cost) throw new Error('Masz za mało OKR. Zdobądź więcej w kopalni.');
+        if (await token.allowance(own, info.market.address) < cost) {
+          note('approve');
+          await (await token.approve(info.market.address, cost)).wait();
+        }
+      }
+      await market[method].staticCall(...args);
+      note('send');
+      return (await (await market[method](...args)).wait()).hash;
     },
     async watchToken() {
       if (await readChain() !== expected) await switchChain();

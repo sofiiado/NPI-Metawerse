@@ -33,7 +33,7 @@ function cloakMaterial(color) {
   return { material, uniforms };
 }
 
-function label(text, color) {
+export function label(text, color) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 128;

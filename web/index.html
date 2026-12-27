@@ -25,13 +25,15 @@
   <div class="corner right"><b id="hall-crystals"></b><span id="hall-burned"></span></div>
   <div id="talk" aria-live="polite"></div>
   <form id="say" hidden><input id="say-text" maxlength="140" autocomplete="off" aria-label="Wiadomość do osób w grocie" placeholder="Napisz i naciśnij Enter"></form>
-  <p class="keysline">E sadzenie · F powitanie · Enter rozmowa · Esc menu</p>
+  <p class="keysline">E wybór · T targ · F powitanie · Enter rozmowa · Esc menu</p>
 </div>
 
 <section id="hall-menu" class="panel" hidden>
   <h2>Wspólna grota</h2>
   <p>To miejsce jest jedno dla wszystkich. Kryształy posadzone za OKR zostają tu na stałe, bo zapisuje je łańcuch.</p>
   <button id="hall-back" type="button">Wracam do groty</button>
+  <button id="hall-trade" type="button" class="quiet" hidden>Targ okazów</button>
+  <button id="hall-vr" type="button" class="quiet" hidden>Zwiedzaj w goglach VR</button>
   <button id="hall-exit" type="button" class="quiet">Wyjdź do menu</button>
 </section>
 
@@ -45,12 +47,31 @@
   <button id="plant-cancel" type="button" class="quiet">Wracam bez sadzenia</button>
 </section>
 
+<section id="market" class="panel wide" hidden>
+  <header><h2>Targ okazów</h2><button id="market-close" type="button" class="quiet">Zamknij</button></header>
+  <p id="market-balance" class="tip" aria-live="polite"></p>
+  <div class="tabs" role="tablist" aria-label="Działy targu">
+    <button type="button" role="tab" data-tab="sale">Na sprzedaż</button>
+    <button type="button" role="tab" data-tab="loans">Pożyczki</button>
+    <button type="button" role="tab" data-tab="mine">Moje okazy</button>
+    <button type="button" role="tab" data-tab="economy">Gospodarka</button>
+  </div>
+  <p id="market-note" aria-live="polite"></p>
+  <div id="market-list"></div>
+</section>
+
+<div id="replay" hidden>
+  <div class="corner"><b id="replay-title"></b><span id="replay-info"></span></div>
+  <div class="tools"><button id="replay-speed" type="button" class="quiet">Tempo ×1</button><button id="replay-end" type="button" class="quiet">Zakończ</button></div>
+</div>
+
 <main id="menu" class="panel">
   <h1>Głębia</h1>
   <p class="lead">Masz trzy minuty lampy. Drąż skałę, rozbijaj kryształy i wynieś jak najwięcej okruchów.</p>
   <div class="ways">
     <button id="start" type="button" disabled>Otwieram jaskinię…</button>
     <button id="visit" type="button" class="quiet" hidden>Wspólna grota</button>
+    <button id="trade" type="button" class="quiet" hidden>Targ okazów</button>
   </div>
   <div id="wallet" hidden>
     <span id="wallet-text" aria-live="polite"></span>
@@ -93,6 +114,7 @@
     <button id="watch" type="button" class="quiet" hidden>Pokaż OKR w MetaMasku</button>
     <button id="save" type="button" class="quiet" hidden>Kopiuj zapis do badań</button>
     <button id="again" type="button" class="quiet">Nowa jaskinia</button>
+    <button id="keep" type="button" class="quiet" hidden>Zachowaj okaz</button>
     <button id="visit-after" type="button" class="quiet" hidden>Wspólna grota</button>
   </div>
 </section>
