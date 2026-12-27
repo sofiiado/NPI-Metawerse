@@ -1,5 +1,7 @@
 # Protokół badania z ludźmi
 
+Badanie jest dalszym krokiem i nie należy do kryteriów akceptacji prototypu.
+
 Cel: zmierzyć, jak często detektor myli człowieka z botem, oraz sprawdzić płynność gry na prawdziwych komputerach.
 
 ## Przygotowanie

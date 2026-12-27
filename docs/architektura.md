@@ -50,10 +50,23 @@ Każda cecha daje podejrzenie od 0 do 1. Łączny wynik to `1 − ∏(1 − waga
 
 Ruch myszy trafia do kroku symulacji według czasu zdarzenia (`web/src/hand.js`), a nie według klatki obrazu. Wcześniej przy 30 klatkach na sekundę cały ruch z klatki wchodził w jeden krok, a następny był pusty. Detektor widział wtedy skoki typowe dla programu. Pomiar odtwarza `npm run exp:display`.
 
+## Wspólna grota
+
+Grota jest jedna dla wszystkich i ma 48 miejsc na kryształy. Każda przeglądarka buduje ją z tego samego seeda, a serwer przesyła położenia graczy 12 razy na sekundę przez WebSocket.
+
+Adres nad postacią jest potwierdzony podpisem jednorazowego kodu. Kto nie podpisze, wchodzi jako gość.
+
+Kryształ sadzi się zwykłym przelewem OKR na adres `0x…dEaD`, z którego nikt nie wyda tokenów. Kwota to cena oraz końcówka, w której zapisane są miejsce, rozmiar i kolor (`hall/offer.js`). Nie potrzeba do tego nowego kontraktu. Stan groty wynika wyłącznie z przelewów ułożonych według bloku i numeru zdarzenia (`hall/ledger.js`), więc każdy może go odtworzyć bez zaufania do serwera. Gdy dwie osoby wybiorą to samo miejsce, dostaje je pierwszy przelew, a drugi kryształ rośnie w najbliższym wolnym.
+
+Serwer przyjmuje zakup po sprawdzeniu przelewu w łańcuchu, a przy starcie czyta historię od bloku wdrożenia.
+
 ## Bezpieczeństwo
 
 | Zagrożenie | Zabezpieczenie |
 | --- | --- |
+| Podszycie się pod cudzy adres w grocie | podpis jednorazowego kodu z adresem gry |
+| Kryształ bez zapłaty | serwer czyta przelew z łańcucha |
+| Teleportacja lub zalewanie wiadomościami | limity prędkości, rozmiaru i liczby wiadomości |
 | Zawyżony wynik | serwer liczy wynik sam |
 | Zmieniony zapis | niezgodny skrót stanu |
 | Wybór łatwej jaskini | seed losuje serwer |

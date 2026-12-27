@@ -6,6 +6,10 @@ Kopalnia 3D w przeglądarce, w której nagrodę w tokenach dostaje się dopiero 
 
 Gracz ma trzy minuty. Drąży skałę, szuka złóż i rozbija kryształy, celując w ich ruchomy rdzeń. Gra zapisuje samo sterowanie. Weryfikator odtwarza z niego przebieg krok po kroku, sam liczy wynik i ocenia, czy grał człowiek. Dopiero wtedy podpisuje bon, za który kontrakt wypłaca tokeny Okruch (OKR).
 
+Tokeny mają w tym świecie zastosowanie. We wspólnej grocie, w której gracze widzą się nawzajem i rozmawiają, można za OKR posadzić kryształ. Zostaje tam na stałe pod adresem portfela właściciela.
+
+![Wspólna grota z postaciami testowymi](docs/media/grota.jpg)
+
 Tokeny działają na sieci testowej i nie mają wartości pieniężnej.
 
 ## Uruchomienie
@@ -22,6 +26,12 @@ Polecenie uruchamia lokalną sieć, wdraża kontrakty i otwiera grę pod adresem
 ### MetaMask
 
 Gdy MetaMask jest zainstalowany, przycisk „Połącz MetaMask” w menu prosi o zgodę i dodaje właściwą sieć albo na nią przełącza. Przy kolejnych wizytach gra łączy się sama. „Odłącz” wyłącza samoczynne łączenie, a „Graj bez MetaMaska” uruchamia grę z portfelem testowym.
+
+### Wspólna grota
+
+Przycisk „Wspólna grota” jest w menu. Najprościej sprawdzić ją w dwóch oknach przeglądarki, z których jedno jest w trybie prywatnym. Osoby w tej samej sieci domowej mogą wejść pod adresem `http://<adres IP komputera z serwerem>:8787`, jeśli zapora na to pozwala.
+
+Do sadzenia potrzebne są OKR z kopalni. W sieci Sepolia przelew zatwierdza się w MetaMasku i płaci za niego testowym ETH. W sieci lokalnej wystarcza portfel testowy.
 
 ### Sieć Sepolia
 
@@ -43,6 +53,7 @@ Nie używaj kluczy portfela, na którym są prawdziwe środki.
 | Q | impuls odsłaniający ukryte złoża |
 | Spacja, Shift | skok, bieg |
 | Esc | przerwa |
+| E, F, Enter | w grocie: sadzenie, powitanie, rozmowa |
 
 ## Struktura
 
@@ -51,6 +62,7 @@ Nie używaj kluczy portfela, na którym są prawdziwe środki.
 | `sim/` | deterministyczna symulacja: jaskinia, ruch, kopanie, zapis sterowania |
 | `detector/` | cechy ruchu i reguły wykrywania botów |
 | `verifier/` | odtwarzanie przebiegu, serwer, podpisywanie bonów |
+| `hall/` | wspólna grota: miejsca, ceny i odczyt kryształów z przelewów |
 | `contracts/` | token `Okruch` i kontrakt wypłat `Kopalnia` |
 | `web/` | gra w Three.js |
 | `bots/` | pięć profili botów do badań |
@@ -69,16 +81,20 @@ npm run exp:engines
 npm run exp:bots
 npm run exp:attacks
 npm run exp:gas
+npm run exp:display
+npm run exp:hall
 npm run exp:humans
 ```
 
-`exp:engines` wymaga przeglądarki: `npx playwright install chromium`.
+`exp:engines` wymaga przeglądarki: `npx playwright install chromium`. Jeśli w systemie są programy `js115` (SpiderMonkey, silnik Firefoksa) i `jsc` (JavaScriptCore, silnik Safari), skrypt sprawdza też je.
 
 Najważniejsze wyniki są w `data/results/*.json`, a dane dla każdej próby w plikach `.csv`.
 
 ## Znane ograniczenia
 
 - Bot naśladujący ludzki ruch przechodzi przez detektor. Straty ograniczają wtedy limity dzienne w kontrakcie.
-- Odsetek fałszywych alarmów u ludzi nie jest jeszcze zmierzony. Protokół badania: `docs/protokol-badania.md`.
+- Odsetka fałszywych alarmów u ludzi nie mierzono. To dalszy krok, a gotowy protokół jest w `docs/protokol-badania.md`.
+- Kryształu nie można odsprzedać, a miejsc w grocie jest 48.
+- Rozmowy w grocie nie są moderowane ani zapisywane.
 - Weryfikator jest jeden i trzeba mu zaufać. Każdy, kto ma zapis przebiegu, może jednak sprawdzić jego decyzję poleceniem `npm run audit`.
 - Sesje serwera są trzymane w pamięci i znikają po jego restarcie.
