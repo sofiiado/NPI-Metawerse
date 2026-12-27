@@ -1,9 +1,10 @@
 import http from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Contract, JsonRpcProvider, NonceManager, Wallet } from 'ethers';
+import { readKey, requireKey, run } from '../scripts/keys.js';
 import { createPool } from './pool.js';
 import { createService, Refusal } from './service.js';
 import { domainOf } from './voucher.js';
@@ -96,12 +97,15 @@ export function startServer({ rpc, deployment, verifierKey, relayerKey, port = 8
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { RPC_URL, VERIFIER_KEY, RELAYER_KEY, PORT } = process.env;
-  if (!RPC_URL || !VERIFIER_KEY) {
-    console.error('Ustaw RPC_URL i VERIFIER_KEY w pliku .env');
-    process.exit(1);
-  }
-  const deployment = JSON.parse(readFileSync(join(root, 'deployment.json'), 'utf8'));
-  const running = await startServer({ rpc: RPC_URL, deployment, verifierKey: VERIFIER_KEY, relayerKey: RELAYER_KEY, port: Number(PORT ?? 8787) });
-  console.log(`Gra i weryfikator: http://localhost:${running.port}`);
+  await run(async () => {
+    const { RPC_URL, PORT } = process.env;
+    if (!RPC_URL) throw new Error('Uzupełnij RPC_URL w pliku .env');
+    const verifierKey = requireKey('VERIFIER_KEY');
+    const relayerKey = readKey('RELAYER_KEY');
+    const file = join(root, 'deployment.json');
+    if (!existsSync(file)) throw new Error('Brak pliku deployment.json. Najpierw uruchom npm run deploy');
+    const deployment = JSON.parse(readFileSync(file, 'utf8'));
+    const running = await startServer({ rpc: RPC_URL, deployment, verifierKey, relayerKey, port: Number(PORT ?? 8787) });
+    console.log(`Gra i weryfikator: http://localhost:${running.port}`);
+  });
 }
