@@ -6,6 +6,8 @@ const ramp = (value, clean, suspect) => {
 export const MIN_EPISODES = 6;
 export const REJECT_AT = 0.7;
 export const REVIEW_AT = 0.45;
+export const STRONG_SIGNAL = 0.5;
+export const MIN_STRONG = 2;
 
 export const RULES = [
   { id: 'reactionMedianMs', label: 'Czas reakcji na zmianę celu', weight: 0.9, clean: 150, suspect: 90 },
@@ -28,7 +30,8 @@ export function classify(features, rules = RULES) {
   const human = signals.reduce((p, s, i) => p * (1 - rules[i].weight * s.suspicion), 1);
   const suspicion = 1 - human;
   let verdict = 'human';
-  if (suspicion >= REJECT_AT) verdict = 'bot';
+  const strong = signals.filter((s) => s.suspicion > STRONG_SIGNAL).length;
+  if (suspicion >= REJECT_AT && strong >= MIN_STRONG) verdict = 'bot';
   else if (suspicion >= REVIEW_AT) verdict = 'review';
   return { verdict, suspicion, signals };
 }

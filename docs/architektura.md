@@ -46,7 +46,7 @@ Po każdym pęknięciu rdzeń kryształu przeskakuje w inne miejsce. Weryfikator
 | `burst` | największy przyrost prędkości względem prędkości szczytowej |
 | `constantSpeed` | udział kroków o niezmiennej prędkości obrotu |
 
-Każda cecha daje podejrzenie od 0 do 1. Łączny wynik to `1 − ∏(1 − waga · podejrzenie)`. Od 0,70 nagroda jest odrzucana, a od 0,45 do 0,70 przebieg trafia do ręcznego sprawdzenia. Przy mniej niż sześciu zmianach celu weryfikator nie wydaje oceny.
+Każda cecha daje podejrzenie od 0 do 1. Łączny wynik to `1 − ∏(1 − waga · podejrzenie)`. Od 0,70 nagroda jest odrzucana, jeśli co najmniej dwie cechy mają podejrzenie powyżej 0,5. Pozostałe przebiegi z wynikiem od 0,45 trafiają do ręcznego sprawdzenia, więc jedna cecha nie wystarczy, by uznać gracza za bota. Przy mniej niż sześciu zmianach celu weryfikator nie wydaje oceny.
 
 Ruch myszy trafia do kroku symulacji według czasu zdarzenia (`web/src/hand.js`), a nie według klatki obrazu. Wcześniej przy 30 klatkach na sekundę cały ruch z klatki wchodził w jeden krok, a następny był pusty. Detektor widział wtedy skoki typowe dla programu. Pomiar odtwarza `npm run exp:display`.
 
