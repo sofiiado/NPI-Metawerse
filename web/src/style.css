@@ -12,7 +12,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--deep);
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
 h1, h2, b, dt { font-family: 'Alumni Sans', Figtree, sans-serif; }
 
-.panel { position: fixed; inset: 0 auto 0 0; width: min(500px, 100%); padding: clamp(24px, 6vh, 72px) clamp(24px, 4vw, 60px); display: flex; flex-direction: column; justify-content: center; gap: 16px; overflow-y: auto; background: linear-gradient(90deg, rgb(4 12 16 / .92) 0%, rgb(4 12 16 / .72) 65%, rgb(4 12 16 / 0) 100%); text-shadow: 0 1px 12px rgb(2 8 10 / .8); }
+.panel { position: fixed; inset: 0 auto 0 0; width: min(500px, 100%); padding: clamp(24px, 6vh, 72px) clamp(24px, 4vw, 60px); display: flex; flex-direction: column; justify-content: safe center; gap: 16px; overflow-y: auto; scrollbar-width: none; background: linear-gradient(90deg, rgb(4 12 16 / .92) 0%, rgb(4 12 16 / .72) 65%, rgb(4 12 16 / 0) 100%); text-shadow: 0 1px 12px rgb(2 8 10 / .8); }
+.panel::-webkit-scrollbar { display: none; }
+.panel.more { mask-image: linear-gradient(#000 calc(100% - 72px), transparent); }
 .panel > * { margin: 0; flex: none; }
 h1 { font-weight: 300; font-size: clamp(84px, 13vw, 148px); line-height: .8; letter-spacing: -.02em; margin-left: -5px; }
 h2 { font-weight: 500; font-size: 52px; line-height: 1; }
@@ -25,6 +27,8 @@ button:disabled { opacity: .6; cursor: progress; }
 button.quiet { color: var(--ink); background: rgb(255 255 255 / .09); box-shadow: none; }
 button.quiet:hover { background: rgb(255 255 255 / .17); }
 :focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions button { min-height: 46px; padding: 0 18px; font-size: 16px; }
 
 #wallet { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 16px; color: var(--soft); }
 #wallet.on #wallet-text::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--glow); }
@@ -76,5 +80,29 @@ button.link:hover { background: none; box-shadow: none; color: var(--ink); }
 #signals i.warn { background: #ff8463; }
 
 @media (max-width: 600px) { .panel { background: rgb(4 12 16 / .8); } #hud b { font-size: 46px; } #clock { left: 18px; top: 16px; } #score { right: 18px; top: 16px; } }
-@media (max-height: 760px) { .panel { justify-content: flex-start; gap: 12px; padding-top: 24px; } h1 { font-size: 88px; } }
+@media (max-height: 860px) {
+  .panel { gap: 12px; padding-top: 24px; padding-bottom: 24px; }
+  h1 { font-size: 92px; }
+  h2 { font-size: 44px; }
+  .total b { font-size: 64px; }
+  .lead { font-size: 18px; }
+  #steps { gap: 4px; }
+  #signals { gap: 4px; }
+}
+@media (max-height: 700px) {
+  .panel { gap: 8px; padding-top: 14px; padding-bottom: 14px; width: min(560px, 100%); }
+  h1 { font-size: 64px; }
+  h2 { font-size: 36px; }
+  .total b { font-size: 48px; }
+  .lead { font-size: 17px; line-height: 1.35; }
+  .tip, .mode, #result-note, .keys dd, #steps { font-size: 15px; line-height: 1.35; }
+  .keys { gap: 2px; }
+  .keys dt { font-size: 18px; }
+  .options { gap: 2px 20px; }
+  .panel > button { min-height: 44px; }
+  .actions button { min-height: 40px; padding: 0 14px; font-size: 15px; }
+  #steps { gap: 2px; }
+  #steps li::before { margin-top: 5px; }
+  #signals { gap: 1px; font-size: 14px; }
+}
 @media (prefers-reduced-motion: reduce) { #gain.show { animation-duration: .01s; } }

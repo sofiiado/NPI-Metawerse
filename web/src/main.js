@@ -389,6 +389,13 @@ document.addEventListener('pointerlockchange', () => {
   if (!document.pointerLockElement && phase === 'playing') pause();
 });
 
+for (const panel of document.querySelectorAll('.panel')) {
+  const mark = () => panel.classList.toggle('more', panel.scrollHeight - panel.clientHeight - panel.scrollTop > 4);
+  panel.addEventListener('scroll', mark, { passive: true });
+  new ResizeObserver(mark).observe(panel);
+  new MutationObserver(mark).observe(panel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+}
+
 $('quality').value = read('glebia-grafika', 'high');
 $('sensitivity').value = read('glebia-czulosc', '1');
 $('quality').addEventListener('change', (e) => {
