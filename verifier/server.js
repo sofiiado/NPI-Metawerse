@@ -3,11 +3,12 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Contract, JsonRpcProvider, NonceManager, Wallet } from 'ethers';
+import { Contract, JsonRpcProvider, NonceManager, Wallet, getAddress, parseEther } from 'ethers';
 import { readKey, requireKey, run } from '../scripts/keys.js';
 import { createPool } from './pool.js';
 import { createService, Refusal } from './service.js';
 import { domainOf } from './voucher.js';
+import { attachPresence, createLedger } from './hall.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
@@ -28,13 +29,16 @@ async function readBody(request) {
   }
 }
 
-export function startServer({ rpc, deployment, verifierKey, relayerKey, port = 8787, workers = 2, records = join(root, 'data/server') }) {
+const LOCAL_CHAIN = 31337;
+
+export async function startServer({ rpc, deployment, verifierKey, relayerKey, port = 8787, workers = 2, records = join(root, 'data/server') }) {
   const provider = new JsonRpcProvider(rpc);
   const { abi } = JSON.parse(readFileSync(join(root, 'artifacts/Kopalnia.json'), 'utf8'));
   const pool = createPool(workers);
   let relay = null;
+  let payer = null;
   if (relayerKey) {
-    const payer = new NonceManager(new Wallet(relayerKey, provider));
+    payer = new NonceManager(new Wallet(relayerKey, provider));
     const mine = new Contract(deployment.mine, abi, payer);
     relay = async (voucher, signature) => {
       try {
@@ -56,11 +60,41 @@ export function startServer({ rpc, deployment, verifierKey, relayerKey, port = 8
     }
   };
   const service = createService({ signer: new Wallet(verifierKey), domain: domainOf(deployment.chainId, deployment.mine), pool, relay, save });
-  const info = { network: deployment.network, chainId: deployment.chainId, mine: deployment.mine, token: deployment.token, relay: Boolean(relay), abi };
+  const token = new Contract(deployment.token, ['function balanceOf(address) view returns (uint256)'], provider);
+  const local = Number(deployment.chainId) === LOCAL_CHAIN;
+  const ledger = await createLedger({
+    provider, token: deployment.token, start: deployment.block ?? 0,
+    file: local ? null : join(records, 'grota', `${deployment.chainId}-${deployment.token}.json`)
+  });
+  const funded = new Set();
+  const address = (value) => {
+    try {
+      return getAddress(value);
+    } catch {
+      throw new Refusal(400, 'Nieprawidłowy adres portfela');
+    }
+  };
+  let presence;
+  const info = { rpc: local ? rpc : null, network: deployment.network, chainId: deployment.chainId, mine: deployment.mine, token: deployment.token, relay: Boolean(relay), abi };
   const routes = {
     'POST /api/sessions': (body) => service.begin(body.player),
     'POST /api/runs': (body) => service.submit(body),
-    'POST /api/claims': (body) => service.claim(body)
+    'POST /api/claims': (body) => service.claim(body),
+    'POST /api/hall/balance': async (body) => ({ balance: String(await token.balanceOf(address(body.player))) }),
+    'POST /api/hall/plants': async (body) => {
+      const plant = await ledger.register(body.hash);
+      presence.refresh();
+      return { plant };
+    },
+    'POST /api/hall/fee': async (body) => {
+      const player = address(body.player);
+      if (!payer || !local) throw new Refusal(501, 'Serwer nie opłaca transakcji w tej sieci');
+      if (!funded.has(player)) {
+        funded.add(player);
+        await (await payer.sendTransaction({ to: player, value: parseEther('0.05') })).wait();
+      }
+      return { ready: true };
+    }
   };
 
   const server = http.createServer(async (request, response) => {
@@ -84,10 +118,15 @@ export function startServer({ rpc, deployment, verifierKey, relayerKey, port = 8
       return send(error.status ?? 500, { error: error instanceof Refusal ? error.message : 'Błąd serwera' });
     }
   });
+  presence = attachPresence(server, { world: () => ledger.world });
+  ledger.scan().then(() => presence.refresh()).catch((error) => console.error(`Nie odczytano kryształów z łańcucha: ${error.shortMessage ?? error.message}`));
   return new Promise((resolve) => {
     server.listen(port, () => resolve({
       port: server.address().port,
+      ledger,
+      presence,
       close: async () => {
+        presence.close();
         server.close();
         provider.destroy();
         await pool.close();

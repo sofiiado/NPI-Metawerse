@@ -25,12 +25,14 @@
     "exp:display": "node experiments/display.js",
     "exp:engines": "node experiments/engines.js",
     "audit": "node scripts/audit.js",
-    "rotate": "node --env-file=.env scripts/rotate-verifier.js"
+    "rotate": "node --env-file=.env scripts/rotate-verifier.js",
+    "exp:hall": "node experiments/hall.js"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.6.1",
     "ethers": "^6.18.0",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
