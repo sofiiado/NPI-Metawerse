@@ -48,6 +48,8 @@ Po każdym pęknięciu rdzeń kryształu przeskakuje w inne miejsce. Weryfikator
 
 Każda cecha daje podejrzenie od 0 do 1. Łączny wynik to `1 − ∏(1 − waga · podejrzenie)`. Od 0,70 nagroda jest odrzucana, a od 0,45 do 0,70 przebieg trafia do ręcznego sprawdzenia. Przy mniej niż sześciu zmianach celu weryfikator nie wydaje oceny.
 
+Ruch myszy trafia do kroku symulacji według czasu zdarzenia (`web/src/hand.js`), a nie według klatki obrazu. Wcześniej przy 30 klatkach na sekundę cały ruch z klatki wchodził w jeden krok, a następny był pusty. Detektor widział wtedy skoki typowe dla programu. Pomiar odtwarza `npm run exp:display`.
+
 ## Bezpieczeństwo
 
 | Zagrożenie | Zabezpieczenie |

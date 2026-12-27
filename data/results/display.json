@@ -1,0 +1,130 @@
+{
+  "environment": {
+    "date": "2026-12-27T07:13:32.736Z",
+    "node": "v22.24.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 4
+  },
+  "summary": [
+    {
+      "input": "klatka",
+      "rate": 144,
+      "runs": 30,
+      "judged": 29,
+      "stopped": 0,
+      "share": 0,
+      "low": 0,
+      "high": 0.11697359446555587,
+      "burst": 0.17087241379310344,
+      "suspicion": 0.026848275862068963
+    },
+    {
+      "input": "klatka",
+      "rate": 60,
+      "runs": 30,
+      "judged": 29,
+      "stopped": 0,
+      "share": 0,
+      "low": 0,
+      "high": 0.11697359446555587,
+      "burst": 0.19324827586206894,
+      "suspicion": 0.033203448275862066
+    },
+    {
+      "input": "klatka",
+      "rate": 45,
+      "runs": 30,
+      "judged": 30,
+      "stopped": 0,
+      "share": 0,
+      "low": 0,
+      "high": 0.113517091390478,
+      "burst": 0.5337066666666667,
+      "suspicion": 0.08376999999999998
+    },
+    {
+      "input": "klatka",
+      "rate": 30,
+      "runs": 30,
+      "judged": 30,
+      "stopped": 30,
+      "share": 1,
+      "low": 0.8864829086095221,
+      "high": 1,
+      "burst": 1,
+      "suspicion": 0.7433633333333333
+    },
+    {
+      "input": "klatka",
+      "rate": 20,
+      "runs": 30,
+      "judged": 30,
+      "stopped": 30,
+      "share": 1,
+      "low": 0.8864829086095221,
+      "high": 1,
+      "burst": 1,
+      "suspicion": 0.7618100000000001
+    },
+    {
+      "input": "czas zdarzenia",
+      "rate": 144,
+      "runs": 30,
+      "judged": 29,
+      "stopped": 0,
+      "share": 0,
+      "low": 0,
+      "high": 0.11697359446555587,
+      "burst": 0.17087241379310344,
+      "suspicion": 0.026848275862068963
+    },
+    {
+      "input": "czas zdarzenia",
+      "rate": 60,
+      "runs": 30,
+      "judged": 30,
+      "stopped": 0,
+      "share": 0,
+      "low": 0,
+      "high": 0.113517091390478,
+      "burst": 0.17016666666666672,
+      "suspicion": 0.028779999999999997
+    },
+    {
+      "input": "czas zdarzenia",
+      "rate": 45,
+      "runs": 30,
+      "judged": 30,
+      "stopped": 0,
+      "share": 0,
+      "low": 0,
+      "high": 0.113517091390478,
+      "burst": 0.17109333333333335,
+      "suspicion": 0.023080000000000003
+    },
+    {
+      "input": "czas zdarzenia",
+      "rate": 30,
+      "runs": 30,
+      "judged": 29,
+      "stopped": 0,
+      "share": 0,
+      "low": 0,
+      "high": 0.11697359446555587,
+      "burst": 0.17434137931034488,
+      "suspicion": 0.02249655172413793
+    },
+    {
+      "input": "czas zdarzenia",
+      "rate": 20,
+      "runs": 30,
+      "judged": 30,
+      "stopped": 0,
+      "share": 0,
+      "low": 0,
+      "high": 0.113517091390478,
+      "burst": 0.17036,
+      "suspicion": 0.02232333333333333
+    }
+  ]
+}

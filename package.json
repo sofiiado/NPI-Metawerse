@@ -22,6 +22,7 @@
     "exp:attacks": "node experiments/attacks.js",
     "exp:gas": "node experiments/gas.js",
     "exp:humans": "node experiments/humans.js",
+    "exp:display": "node experiments/display.js",
     "exp:engines": "node experiments/engines.js",
     "audit": "node scripts/audit.js",
     "rotate": "node --env-file=.env scripts/rotate-verifier.js"
